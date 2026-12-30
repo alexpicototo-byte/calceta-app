@@ -68,6 +68,10 @@ section>h2+p{margin:6px 0 18px}
 nav{position:fixed;inset:auto 0 0;background:var(--h3);color:var(--on3);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav a{display:grid;place-items:center;min-height:52px;text-decoration:none;font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;border-radius:10px}nav a[aria-current]{background:var(--path);color:#0f3d2b}
 @media(min-width:900px){#app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#top{position:sticky;top:0;height:calc(100vh - 64px);display:flex;flex-direction:column;overflow:hidden}#top header{padding:32px 32px 24px}h1{font-size:50px}#mt{margin-top:auto}#st{padding:8px 32px 32px;flex:0 0 auto}main{width:100%;padding:32px}nav{padding-inline:max(8px,calc(50vw - 300px))}.fa{margin-inline:0;border-radius:6px}}
+nav{inset:0 0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px}
+body{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#top{padding-top:0}html{scroll-padding-top:72px}
+@media(min-width:900px){#top{top:64px}}
 </style></head><body>
 <div id="app">
 <div id="top"><header><h1>Camino a La Calceta</h1><p id="cu"></p></header>
@@ -236,9 +240,10 @@ function carrera(){v.innerHTML=`<section><h2>Qué te espera</h2><p>10 km de mont
  <section class="go"><h2>Lo que vas a necesitar</h2><ul class="co">${[['Desde enero','Zapatos de correr cómodos y botella de agua'],['Desde junio','Zapatos de montaña con buen agarre. Úsalos en las tiradas largas'],['Para el reto','Ropa que no absorba agua, medias que no hagan ampollas y todo ya probado en el simulacro 4']].map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ul></section>`}
 // ---- pintar
 function pinta(){sel=Math.min(Math.max(sel??hoyN(),1),dias.length);const a=vista();({hoy,comida,plan,marcas,carrera})[a]();document.querySelectorAll('nav a').forEach(n=>n.hash==='#'+a?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));cab()}
-const arriba=()=>{const y=v.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)};
+const alto=()=>{const r=$('nav').getBoundingClientRect();return r.top<9?r.height:0}; // menú arriba en la versión instalable
+const arriba=()=>{const y=v.getBoundingClientRect().top+scrollY-alto();if(scrollY>y)scrollTo(0,y)};
 const ir=n=>{sel=n;abierto=null;elige={};if(vista()!=='hoy'&&vista()!=='comida')location.hash='hoy';else{pinta();arriba()}};
-addEventListener('hashchange',()=>{pinta();if(vista()==='plan'&&hoyN()>7)v.querySelector('.hoy')?.scrollIntoView({block:'center'});else v.getBoundingClientRect().top<0||vista()!=='hoy'?scrollTo(0,innerWidth<900?v.getBoundingClientRect().top+scrollY-8:0):0});
+addEventListener('hashchange',()=>{pinta();if(vista()==='plan'&&hoyN()>7)v.querySelector('.hoy')?.scrollIntoView({block:'center'});else v.getBoundingClientRect().top<0||vista()!=='hoy'?scrollTo(0,innerWidth<900?v.getBoundingClientRect().top+scrollY-8-alto():0):0});
 const marca=(corta)=>{cambia('d'+sel,o=>{o.done=true;o.corta=!!corta;o.at=new Date().toISOString();const x=dias[sel-1];if(x.km&&!o.km&&!corta)o.km=String(x.km).replace('.',',')});pinta()};
 v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(vista()==='comida'&&clicComida(d))return;if(vista()==='marcas'&&clicMed(d))return;
