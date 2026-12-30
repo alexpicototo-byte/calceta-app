@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Camino a La Calceta</title>
-<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. Un camino sube por una montaña verde bajo un cielo amarillo según avanzas. App de entrenamiento, OCR training tracker, tipo Spartan.">
+<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. La sección Camino muestra una montaña con un sendero que se llena con el porcentaje de días completados, 26 obstáculos por superar y mensajes de ánimo, como un juego. App de entrenamiento, OCR training tracker, tipo Spartan.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png"><meta name="theme-color" content="#0f4f38"><meta name="apple-mobile-web-app-title" content="La Calceta"><meta name="robots" content="noindex">
 <style>
@@ -66,11 +66,23 @@ section>h2+p{margin:6px 0 18px}
 .ev{display:grid;margin-top:22px;border-top:2px solid var(--ink)}.ev button{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:8px;border-bottom:1px solid var(--line)}.ev button[aria-pressed=true]{background:var(--sel);font-weight:600}.ev b{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 #gr{display:block;width:100%;height:220px;touch-action:pan-y;margin-top:4px}#gr text{font:14px Barlow,sans-serif;fill:var(--soft)}#gl{margin-top:14px;font-weight:600}
 .pg{border-bottom:1px solid var(--line)}.pg summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 0;cursor:pointer;font-weight:600;line-height:1.25}.pg summary::-webkit-details-marker{display:none}.pg small{display:block;font-weight:400;font-size:14px}.pg summary b{font:700 23px/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}.pg .hh{padding-bottom:10px}.pg .hh>span{display:flex;justify-content:space-between;padding:4px 0}
+.fa1{display:inline-block;background:var(--red);color:var(--onred);font-weight:600;font-size:14px;line-height:1.2;border-radius:5px;padding:3px 7px;margin-top:4px}
+[data-v=camino] #top{display:none}[data-v=camino] main{padding-top:0;max-width:560px}[data-v=camino] #app{display:block}
+.es{position:relative;margin:0 calc(50% - min(50vw,280px));overflow:hidden;background:var(--sky)}.es svg{display:block;width:100%;height:auto}.es svg text{font:700 15px "Barlow Condensed","Arial Narrow",sans-serif}
+.pc{position:absolute;left:16px;top:14px}.pc b{display:block;font:700 76px/.9 "Barlow Condensed","Arial Narrow",sans-serif}.pc span{font-weight:600}
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--h3);color:var(--on3);margin:0 calc(50% - min(50vw,280px));padding:14px 16px;gap:12px}.ps b{display:block;font:700 27px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.ps span{font-size:15px}
+.ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:12px 0 0;border-top:2px solid var(--ink)}.ob li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;line-height:1.2;color:var(--soft)}.ob i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.ob .si{color:var(--ink);font-weight:600}.ob .si i{background:var(--h2);border-color:var(--h2)}.ob .ya{color:var(--ink)}.ob .ya i{border-color:var(--red)}
+dialog{border:0;border-radius:18px;padding:0;width:min(400px,calc(100vw - 32px));background:var(--sky);color:var(--ink);overflow:hidden;text-align:center}dialog::backdrop{background:#04120ccc}
+dialog>div{padding:26px 20px 20px;position:relative}dialog h2{font-size:32px}dialog .n{font:700 64px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:14px}
+.br{height:18px;border-radius:9px;background:var(--h1);overflow:hidden;margin:10px 0 14px}.br i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+dialog p{font-weight:600;margin-top:6px}dialog .big{margin-top:18px}
+.cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cf i{position:absolute;top:-16px;width:9px;height:15px;animation:cae 1.9s ease-in forwards}@keyframes cae{to{transform:translateY(560px) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}.br i{transition:none}}
 .hi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.hi small{display:block;font-size:14px;color:var(--soft)}.hi button{text-decoration:underline;padding:0 8px}
 #bu,.pro input{width:100%}#re{max-height:330px;overflow-y:auto;margin-top:8px}#re button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;line-height:1.25}#re h4{margin:12px 0 0;font-size:15px}
 .pro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.pro label:first-child{grid-column:1/3}
-nav{position:fixed;inset:auto 0 0;background:var(--h3);color:var(--on3);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav a{display:grid;place-items:center;min-height:52px;text-decoration:none;font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;border-radius:10px}nav a[aria-current]{background:var(--path);color:#0f3d2b}
+nav{position:fixed;inset:auto 0 0;background:var(--h3);color:var(--on3);display:grid;grid-template-columns:repeat(6,auto);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{display:grid;place-items:center;min-height:52px;text-decoration:none;padding:0 4px;font:700 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;border-radius:10px}nav a[aria-current]{background:var(--path);color:#0f3d2b}
 @media(min-width:900px){#app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#top{position:sticky;top:0;height:calc(100vh - 64px);display:flex;flex-direction:column;overflow:hidden}#top header{padding:32px 32px 24px}h1{font-size:50px}#mt{margin-top:auto}#st{padding:8px 32px 32px;flex:0 0 auto}main{width:100%;padding:32px}nav{padding-inline:max(8px,calc(50vw - 300px))}.fa{margin-inline:0;border-radius:6px}}
 nav{inset:0 0 auto;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px}
 body{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
@@ -95,8 +107,9 @@ body{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:calc(1
 <div id="st"></div></div>
 <div><div id="msg" role="status" hidden></div><main id="v"></main></div>
 </div>
-<nav><a href="#hoy">Hoy</a><a href="#comida">Comida</a><a href="#plan">Plan</a><a href="#marcas">Marcas</a><a href="#carrera">Carrera</a></nav>
-<script src="local.js"></script><script src="plan.js"></script><script src="progreso.js"></script><script src="alimentos.js"></script>
+<dialog id="fi" aria-labelledby="fi-t"></dialog>
+<nav><a href="#hoy">Hoy</a><a href="#camino">Camino</a><a href="#comida">Comida</a><a href="#plan">Plan</a><a href="#marcas">Marcas</a><a href="#carrera">Carrera</a></nav>
+<script src="local.js"></script><script src="plan.js"></script><script src="progreso.js"></script><script src="camino.js"></script><script src="alimentos.js"></script>
 <script>{
 const {EX,FASES,TEST,LARGA,crear,km,dif,INI,CAR}=Plan,P=Progreso,$=s=>document.querySelector(s),v=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -107,7 +120,7 @@ const S={};               // documentos guardados: d1..dN, marcas, ajustes
 let dias=crear(INI,CAR),sel=null,listo=false,col=null,abierto=null,error='';
 const hoyN=()=>dif(dias[0].fecha,new Date())+1;
 const est=n=>S['d'+n]||{};
-const vista=()=>['hoy','comida','plan','marcas','carrera'].find(x=>'#'+x===location.hash)||'hoy';
+const vista=()=>['hoy','camino','comida','plan','marcas','carrera'].find(x=>'#'+x===location.hash)||'hoy';
 // ---- guardar: una escritura a la vez por documento
 const sucio={},enCurso={},reloj={};
 function cambia(id,f,espera=0){if(!listo)return;const o=JSON.parse(JSON.stringify(S[id]||{}));f(o);S[id]=o;sucio[id]=1;clearTimeout(reloj[id]);reloj[id]=setTimeout(()=>envia(id),espera)}
@@ -134,11 +147,11 @@ function panel(i,x,e,dis){const E=EX[i.id],t=P.tipo(i.id,x,i.dose),s=P.sug(i.id,
  return`<div class="how">${s?`<div class="rec">${s.kg?`<b>${s.dir>0?'Sube a':s.dir<0?'Baja a':'Repite'} ${P.co(s.kg)} kg</b>`:s.r?`<b>Hoy busca ${s.r}${t==='seg'?' s':''}</b>`:''}${s.t}</div>`:''}
  ${t==='kg'?`<label style="margin:0 0 8px">Usé <input id="kg-${i.id}" data-kg="${i.id}" inputmode="decimal" maxlength="6" value="${esc(e.kg?.[i.id])}"${dis}> ${u}</label>${s?.kg&&!P.num(e.kg?.[i.id])?`<button class="sec" style="margin:0 0 10px" data-us="${i.id}|${s.kg}"${dis}>Usé ${P.co(s.kg)} kg</button>`:''}<b>¿Cómo te fue con ese peso?</b><div class="seg">${[[-1,'No llegué'],[0,'Justo'],[1,'Fácil']].map(([v,n])=>`<button data-se="${i.id}|${v}" aria-pressed="${e.s?.[i.id]===v}"${dis}>${n}</button>`).join('')}</div>`
  :t?`<label style="margin:0 0 10px">${t==='seg'?test?'Segundos que aguanté':'Segundos de mi mejor serie':test?'Repeticiones seguidas':'Repeticiones en total'} <input id="r-${i.id}" data-rp="${i.id}" inputmode="numeric" maxlength="4" value="${esc(e.r?.[i.id])}"${dis}></label>`:''}
- <p>${E[1]}</p><p class="soft">Te sirve para: ${E[2].toLowerCase()}.</p><p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('técnica '+E[0])}" target="_blank" rel="noopener">Buscar video de la técnica</a></p>
+ ${i.fallo?'<p><b>En la última serie</b> sigue hasta que no puedas hacer otra con buena técnica. Marca "No llegué" solo si no alcanzaste las repeticiones de hoy.</p>':''}<p>${E[1]}</p><p class="soft">Te sirve para: ${E[2].toLowerCase()}.</p><p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('técnica '+E[0])}" target="_blank" rel="noopener">Buscar video de la técnica</a></p>
  ${H.length?`<div class="hh"><b>Las últimas veces</b>${H.map(z=>linea(z,t||'rep')).join('')}</div>`:''}</div>`}
 function fila(i,j,x,e,dis){const k=i.id+j,ab=abierto===k,s=P.sug(i.id,x,i.dose,dias,est),y=hecho(i.id,x,i.dose,e),t=P.tipo(i.id,x,i.dose),un=t==='seg'?' s':'';
  const em=y||(s?.kg?`Última vez ${P.co(s.ant.kg)} kg. Prueba ${P.co(s.kg)} kg`:s?.r?`Última vez ${s.ant.r}${un}. Hoy busca ${s.r}${un}`:'');
- return`<li class="ex"><button class="tk" data-tk="${k}" aria-pressed="${!!e.t?.[k]}" aria-label="Hecho: ${EX[i.id][0]}"${dis}><i>${CK}</i></button><button class="nm" data-ab="${k}" aria-expanded="${ab}">${EX[i.id][0]}${em?`<em>${em}</em>`:''}<small>${ab?'Cerrar':t==='kg'?'Anotar peso y ver técnica':t==='rep'?'Anotar repeticiones y ver técnica':t?'Anotar segundos y ver técnica':'Técnica'}</small></button><span class="do">${i.dose}</span>${ab?panel(i,x,e,dis):''}</li>`}
+ return`<li class="ex"><button class="tk" data-tk="${k}" aria-pressed="${!!e.t?.[k]}" aria-label="Hecho: ${EX[i.id][0]}"${dis}><i>${CK}</i></button><button class="nm" data-ab="${k}" aria-expanded="${ab}">${EX[i.id][0]}${em?`<em>${em}</em>`:''}${i.fallo?'<span class="fa1">Última serie al fallo</span>':''}<small>${ab?'Cerrar':t==='kg'?'Anotar peso y ver técnica':t==='rep'?'Anotar repeticiones y ver técnica':t?'Anotar segundos y ver técnica':'Técnica'}</small></button><span class="do">${i.dose}</span>${ab?panel(i,x,e,dis):''}</li>`}
 function hoy(){const x=dias[sel-1],e=est(sel),h=hoyN(),dis=listo?'':' disabled',ant=dias.slice(0,sel-1).filter(y=>est(y.n).done&&est(y.n).es).slice(-2);
  const duro=ant.length===2&&ant.every(y=>est(y.n).es===3)&&!e.done&&x.tipo!=='rest'&&x.tipo!=='race';
  const pend=h>1?dias.slice(Math.max(0,h-8),Math.min(h,dias.length+1)-1).find(y=>!est(y.n).done&&y.n!==sel):null;
@@ -148,7 +161,7 @@ function hoy(){const x=dias[sel-1],e=est(sel),h=hoyN(),dis=listo?'':' disabled',
  ${x.dow===0&&!(S['m'+iso(x.fecha)]&&!S['m'+iso(x.fecha)].del)?`<button class="sec" style="margin:-8px 0 20px" data-ma>${x.sem%4===1?'Hoy toca pesarte y medirte':'Hoy toca pesarte'}</button>`:''}
  <h2>${x.titulo}</h2><p class="facts soft">${f}</p>
  ${duro?'<p class="tip" style="margin:0 0 14px">Tus dos últimas sesiones fueron muy duras. Hoy haz la versión corta.</p>':''}
- <p class="meta">${x.meta}</p>${x.calienta?`<p class="soft">${x.calienta}</p>`:''}${x.nota?`<p class="tip">${x.nota}</p>`:''}
+ <p class="meta">${x.meta}</p>${x.fallo?`<p class="meta"><b>${x.fallo}</b> En lo demás, guarda 2 repeticiones.</p>`:''}${x.calienta?`<p class="soft">${x.calienta}</p>`:''}${x.nota?`<p class="tip">${x.nota}</p>`:''}
  ${x.items.length?'<ul>'+x.items.map((i,j)=>fila(i,j,x,e,dis)).join('')+'</ul>':'<div style="height:18px"></div>'}
  <button class="big${e.done?' ok':''}" data-ok${dis}>${e.done?`Día ${sel} completado${e.corta?' (corta)':''}`:`Completar día ${sel}`}</button>
  ${e.done?`<button class="sec" data-un>Desmarcar</button>`:x.corta?`<button class="sec" data-co${dis}>Hice la versión corta: ${x.corta.toLowerCase().replace(/\.$/,'')}</button>`:''}
@@ -158,6 +171,34 @@ function hoy(){const x=dias[sel-1],e=est(sel),h=hoyN(),dis=listo?'':' disabled',
  <label><b>Notas</b><textarea id="no" data-no rows="2" maxlength="600"${dis}>${esc(e.no)}</textarea></label>
  ${pend?`<button class="sec" data-ir="${pend.n}">Te quedó sin marcar el día ${pend.n}, ${fl(pend)}</button>`:''}
  ${h>0&&h<=dias.length&&sel!==h?'<button class="sec" data-ir="'+h+'">Volver a hoy</button>':''}</div>`}
+// ---- camino
+const hechos=()=>new Set(dias.filter(x=>est(x.n).done).map(x=>x.n)),pc=n=>String(n).replace('.',',')+' %';
+const RUTA='M26 566C110 548 220 578 306 556S334 494 262 488S96 512 62 476S92 420 150 418S290 438 312 402S282 348 226 350S118 364 112 326S160 284 206 288S296 290 294 252S246 214 232 192S262 158 250 132';
+function camino(){const H=hechos(),h=H.size,N=dias.length,p=Camino.pct(h,N),k=Camino.sup(h,N);let r=0,n=Math.max(0,...H);if(n>=Math.min(hoyN(),N+1)-1)while(H.has(n)){r++;n--}
+ const q=k<26?Camino.falta(k+1,N)-h:0;
+ v.innerHTML=`<div class="es"><div class="pc"><b>${pc(p)}</b><span>${h} de ${N} días</span></div>
+ <svg id="ca" viewBox="0 0 360 600" role="img" aria-label="Camino a la cima: ${pc(p)} completado">
+ <circle cx="318" cy="52" r="24" fill="light-dark(#fff3d4,#cfe3d6)"/>
+ <path d="M0 262Q50 196 104 214T190 178Q300 150 360 214V600H0Z" fill="var(--h1)"/>
+ <path d="M0 420Q56 330 112 268T206 136Q238 96 262 122Q300 176 322 262T360 372V600H0Z" fill="var(--h2)"/>
+ <path d="M250 112Q262 114 268 130Q300 180 322 262T360 372V600H330Q352 470 318 356T268 200Q250 150 250 112Z" fill="var(--h3)" opacity=".4"/>
+ <path d="M0 540Q90 512 180 532T360 516V600H0Z" fill="var(--h3)"/>
+ <path d="${RUTA}" fill="none" stroke="var(--h3)" stroke-width="20" stroke-linecap="round"/>
+ <path d="${RUTA}" fill="none" stroke="var(--path)" stroke-width="13" stroke-linecap="round" opacity=".35"/>
+ <path id="cl" d="${RUTA}" fill="none" stroke="light-dark(#ffc93c,#f6b93b)" stroke-width="13" stroke-linecap="round"/>
+ <g id="cp"></g>
+ <path d="M250 124V80" stroke="var(--ink)" stroke-width="3"/><path d="M250 80h-62l8 11-8 11h62z" fill="var(--red)"/><text x="243" y="96" text-anchor="end" fill="var(--onred)" style="font-size:14px">Calceta</text>
+ <g id="cy"><path d="M0 0C-7-12-15-17-15-28a15 15 0 0 1 30 0C15-17 7-12 0 0Z" fill="var(--red)" stroke="var(--path)" stroke-width="2.500"/><circle cy="-28" r="5.500" fill="var(--path)"/></g></svg></div>
+ <div class="ps"><div><b>${k<26?Camino.OBS[k]:'Todos superados'}</b><span>${k<26?`próximo obstáculo, ${q===1?'falta 1 día':`faltan ${q} días`}`:'26 de 26 obstáculos'}</span></div><div><b>${r} ${r===1?'día':'días'}</b><span>de racha, contando descansos</span></div></div>
+ <section style="padding-top:26px"><h2>${k} de 26 obstáculos</h2><p>Son los de la edición 2023. Superas uno cada 13 días completados, más o menos. Para llegar al 100 % cuentan todos los días, también los de descanso y los de versión corta.</p>
+ <ul class="ob">${Camino.OBS.map((o,i)=>`<li class="${i<k?'si':i===k?'ya':''}"><i>${i<k?CK:''}</i><span>${o}${i<k?'<span style="position:absolute;clip-path:inset(50%)">, superado</span>':''}</span></li>`).join('')}</ul></section>
+ <section class="go"><h2>Por etapas</h2>${FASES.map((f,i)=>{const D=dias.filter(x=>x.fase===i),d=D.filter(x=>H.has(x.n)).length;return D.length?`<div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><b>${f.n}</b><span>${d} de ${D.length} días</span></div><div class="br" style="margin:4px 0 0;background:var(--sel);height:14px"><i style="width:${d/D.length*100}%;background:var(--ln)"></i></div></div>`:''}).join('')}</section>`;
+ const l=$('#cl'),L=l.getTotalLength(),z=l.getPointAtLength(L*h/N);l.style.strokeDasharray=`${L*h/N} ${L+30}`;l.style.opacity=h?1:0;$('#cy').setAttribute('transform',`translate(${z.x} ${z.y})`);
+ $('#cp').innerHTML=Camino.OBS.map((_,i)=>{const o=l.getPointAtLength(L*Camino.falta(i+1,N)/N);return i<25?`<circle cx="${o.x}" cy="${o.y}" r="4" fill="${i<k?'var(--h3)':'var(--path)'}"/>`:''}).join('')}
+function fiesta(x){const m=Camino.mensaje(x,dias,hechos()),D=$('#fi'),C=['#d2341a','#0f4f38','#fff3d4','#3f8a4b'];
+ D.innerHTML=`<div class="cf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+9)%97}%;background:${C[i%4]};animation-delay:${(i*7%10)/12}s"></i>`).join('')}</div><div><h2 id="fi-t">${m.t}</h2><div class="n">${pc(m.a)}</div><div class="br"><i style="width:${m.de}%"></i></div>${m.obs?`<p>Obstáculo superado: ${m.obs}</p>`:''}${m.racha>=3?`<p>${m.racha} días seguidos</p>`:''}<button class="big" data-fc>Seguir</button><button class="sec" data-fv>Ver mi camino</button></div>`;
+ D.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>{D.querySelector('.br i').style.width=Math.max(m.a,1)+'%'}))}
+$('#fi').addEventListener('click',e=>{const D=$('#fi');if(e.target===D||e.target.closest('button'))D.close();if(e.target.closest('[data-fv]'))location.hash='camino'});
 // ---- comida
 let elige={},busca='';
 const menu=()=>globalThis.Menu||S.menu,nu=n=>Math.round(n).toLocaleString('es-VE',{useGrouping:'always'}).replace(/[ \u00a0,]/g,'.');
@@ -254,16 +295,16 @@ function marcas(){const m=S.marcas||{},dis=listo?'':' disabled',num=s=>parseInt(
 const OB=[['Mecate, mallas y paredes','Dominadas, trepar mecate y remo'],['Pasamanos, multigrip y puente tibetano','Colgarse, toalla y pasamanos'],['Sacos, Atlas y troncos','Peso muerto, carga de saco y paseo del granjero'],['Volteo y pesca de caucho','Peso muerto, volteo y remo'],['Alambre de púas y gateo','Gateo de oso, flexiones y plancha'],['Equilibrio y rodillos','Equilibrio en un pie y plancha lateral'],['Piscina y río','Natación suave, desde la semana 16'],['Subidas empinadas y barro','Zancadas, cajón, cuestas y tiradas largas']];
 function carrera(){v.innerHTML=`<section><h2>Qué te espera</h2><p>10 km de montaña en Bejuma, con subidas muy empinadas, barro y río. La edición de 2026 tuvo 26 obstáculos y cambian cada año. Para una primera vez calculo entre 2 h 30 min y 4 h.</p></section>
  <section><h3>Con qué entrenas cada obstáculo</h3><ul class="co">${OB.map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ul></section>
- <section class="go"><h2>Reglas del plan</h2><ul class="co">${[['Semana cargada de estudio','Haz A, B y la tirada larga del sábado. Lo demás puede esperar.'],['Faltaste un día','Sigue con el día que toca. No juntes dos sesiones para recuperar.'],['Faltaste más de una semana','Haz versiones cortas la primera semana de vuelta y pídele a Claude ajustar el plan.'],['Correr más de lo que toca','No alargues la tirada: cada una sube como mucho un 10 % sobre la más larga del último mes.'],['Cuánto peso poner','Anota el peso y cómo te fue. La app te propone subir, repetir o bajar. Si algo te duele o dormiste mal, repite o baja aunque diga subir.'],['Muñecas','Caliéntalas siempre. Si duele una, cambia dominadas por jalón con agarre neutro y flexiones con mancuernas.'],['Dolor que dura más de 3 días','Para ese ejercicio y consulta antes de seguir.'],['Dolor de pecho, mareo o desmayo','Detente y busca atención médica.']].map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ul></section>
+ <section class="go"><h2>Reglas del plan</h2><ul class="co">${[['Semana cargada de estudio','Haz A, B y la tirada larga del sábado. Lo demás puede esperar.'],['Faltaste un día','Sigue con el día que toca. No juntes dos sesiones para recuperar.'],['Faltaste más de una semana','Haz versiones cortas la primera semana de vuelta y pídele a Claude ajustar el plan.'],['Correr más de lo que toca','No alargues la tirada: cada una sube como mucho un 10 % sobre la más larga del último mes.'],['Llegar al fallo','Solo donde lo diga la etiqueta roja: la última serie de curl, tríceps y femoral, desde febrero. Nunca en semana suave, ni en press de banca, sentadilla o peso muerto.'],['Cuánto peso poner','Anota el peso y cómo te fue. La app te propone subir, repetir o bajar. Si algo te duele o dormiste mal, repite o baja aunque diga subir.'],['Muñecas','Caliéntalas siempre. Si duele una, cambia dominadas por jalón con agarre neutro y flexiones con mancuernas.'],['Dolor que dura más de 3 días','Para ese ejercicio y consulta antes de seguir.'],['Dolor de pecho, mareo o desmayo','Detente y busca atención médica.']].map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ul></section>
  <section class="go"><h2>Lo que vas a necesitar</h2><ul class="co">${[['Desde enero','Zapatos de correr cómodos y botella de agua'],['Desde junio','Zapatos de montaña con buen agarre. Úsalos en las tiradas largas'],['Para el reto','Ropa que no absorba agua, medias que no hagan ampollas y todo ya probado en el simulacro 4']].map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ul></section>`}
 // ---- pintar
-function pinta(){sel=Math.min(Math.max(sel??hoyN(),1),dias.length);const a=vista();({hoy,comida,plan,marcas,carrera})[a]();document.querySelectorAll('nav a').forEach(n=>n.hash==='#'+a?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));cab()}
+function pinta(){sel=Math.min(Math.max(sel??hoyN(),1),dias.length);const a=vista();document.body.dataset.v=a;({hoy,camino,comida,plan,marcas,carrera})[a]();document.querySelectorAll('nav a').forEach(n=>n.hash==='#'+a?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));cab()}
 const alto=()=>{const r=$('nav').getBoundingClientRect();return r.top<9?r.height:0}; // menú arriba en la versión instalable
 const arriba=()=>{const y=v.getBoundingClientRect().top+scrollY-alto();if(scrollY>y)scrollTo(0,y)};
 const ir=n=>{sel=n;abierto=null;elige={};if(vista()!=='hoy'&&vista()!=='comida')location.hash='hoy';else{pinta();arriba()}};
-addEventListener('hashchange',()=>{pinta();if(vista()==='plan'&&hoyN()>7)v.querySelector('.hoy')?.scrollIntoView({block:'center'});else v.getBoundingClientRect().top<0||vista()!=='hoy'?scrollTo(0,innerWidth<900?v.getBoundingClientRect().top+scrollY-8-alto():0):0});
+addEventListener('hashchange',()=>{pinta();if(vista()==='camino'){scrollTo(0,0);return}if(vista()==='plan'&&hoyN()>7)v.querySelector('.hoy')?.scrollIntoView({block:'center'});else v.getBoundingClientRect().top<0||vista()!=='hoy'?scrollTo(0,innerWidth<900?v.getBoundingClientRect().top+scrollY-8-alto():0):0});
 const quieto=()=>{const y=scrollY;hoy();scrollTo(0,y)};
-const marca=(corta)=>{cambia('d'+sel,o=>{o.done=true;o.corta=!!corta;o.at=new Date().toISOString();const x=dias[sel-1];if(x.km&&!o.km&&!corta)o.km=String(x.km).replace('.',',')});pinta()};
+const marca=(corta)=>{cambia('d'+sel,o=>{o.done=true;o.corta=!!corta;o.at=new Date().toISOString();const x=dias[sel-1];if(x.km&&!o.km&&!corta)o.km=String(x.km).replace('.',',')});pinta();if(est(sel).done)fiesta(dias[sel-1])};
 v.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(vista()==='comida'&&clicComida(d))return;if(vista()==='marcas'&&clicMed(d))return;
  if(d.ir)ir(+d.ir);

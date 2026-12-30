@@ -80,13 +80,17 @@ function gym(L,w){
   let dose=star?(id==='dom'?DOM:COL)[b]:d;return{id,dose:s||w<=2&&MUSC.includes(id)?BAJA(dose):dose}});
  const test=L==='A'&&TEST.includes(w);
  if(test)items=[{id:'dom',dose:'1 serie, todas las que puedas'},{id:'colg',dose:'1 vez, todo lo que aguantes'},...items.filter(i=>!['dom','neg','colg','mecate','toalla','pasa'].includes(i.id))];
+ // última serie al fallo: solo aislamiento, desde febrero (semana 5), nunca en semana suave ni en las dos previas a afinar
+ if(!s&&w>=5&&w<=44)for(const i of items)if(['curl','mart','tri'].includes(i.id)||i.id==='fem'&&w<=36)i.fallo=true;
+ const alF=items.filter(i=>i.fallo).map(i=>EX[i.id][0].toLowerCase());
  const rondas=s?2:w<41?3:4;
  return{tipo:'gym',titulo:TIT[L],min:s?50:test?55:p===3||p===0?65:75,test,items,
   meta:circ?`Primero el press de banca y el tríceps, con su descanso. Luego un circuito con lo demás: ${rondas} rondas seguidas, 2 min de descanso entre rondas.`:
    test?'Hoy mides dominadas y agarre. Calienta bien, haz las dos pruebas y luego el resto con calma.':
-   s?'Semana suave: misma técnica, una serie menos y sin apretar.':
+   s?'Semana suave: misma técnica, una serie menos y nada al fallo.':
    w<=2?'Vuelves de una pausa: usa cerca de la mitad del peso que movías en diciembre.':
    'Elige un peso con el que termines cada serie pudiendo hacer 2 más. Descansa de 90 s a 2 min.',
+  fallo:s||w<5||circ&&!alF.length?'':alF.length?`Al fallo hoy: solo la última serie de ${alF.join(' y ')}.`:'',
   calienta:'Calienta 8 min: bicicleta o remo suave, círculos de muñecas y hombros, y una serie ligera del primer ejercicio.',
   corta:circ?'2 rondas del circuito.':L==='C'?p?'Press de banca, saco al hombro y arrastre.':'Press de banca, carga de saco y gateo.':'Los 3 primeros ejercicios.'}}
 const km=n=>String(n).replace('.',',')+' km';
