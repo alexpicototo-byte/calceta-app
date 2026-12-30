@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Camino a La Calceta</title>
-<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Toda la app cambia de colores, dibujos e iconos según el dios griego alcanzado, con guiños a Percy Jackson: cinco misiones, collar de cuentas y cabañas. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. La sección Camino muestra el Monte Olimpo con su templo, 12 dioses griegos que se encuentran cada 28 días, un paisaje distinto con cada uno, el inframundo de Hades, rangos de Mortal a Olímpico y un sendero que se llena con el porcentaje de días completados, 26 obstáculos por superar y mensajes de ánimo, como un juego. App de entrenamiento, OCR training tracker, tipo Spartan.">
+<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Toda la app cambia de colores, dibujos e iconos según el dios griego alcanzado, con guiños a Percy Jackson: cinco misiones, collar de cuentas cabañas y semidioses que acompañan cada día con frases. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. La sección Camino muestra el Monte Olimpo con su templo, 12 dioses griegos que se encuentran cada 28 días, un paisaje distinto con cada uno, el inframundo de Hades, rangos de Mortal a Olímpico y un sendero que se llena con el porcentaje de días completados, 26 obstáculos por superar y mensajes de ánimo, como un juego. App de entrenamiento, OCR training tracker, tipo Spartan.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png"><meta name="theme-color" content="#0f4f38"><meta name="apple-mobile-web-app-title" content="La Calceta"><meta name="robots" content="noindex">
 <style>
@@ -91,6 +91,8 @@ main::after{content:"";display:block;height:92px;margin-top:34px;background:var(
 .ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--h3);color:var(--on3);margin:0 calc(50% - min(50vw,280px));padding:14px 16px;gap:12px}.ps b{display:block;font:700 27px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.ps span{font-size:15px}
 .ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:12px 0 0;border-top:2px solid var(--ink)}.ob li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;line-height:1.2;color:var(--soft)}.ob li{padding:7px 0}.ob small{display:block;font-size:13px;font-weight:400;color:var(--soft)}.ob i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.ob .si{color:var(--ink);font-weight:600}.ob .si i{background:var(--ok);border-color:var(--ok)}.ob .ya{color:var(--ink)}.ob .ya i{border-color:var(--red)}
 dialog{border:0;border-radius:18px;padding:0;width:min(400px,calc(100vw - 32px));background:var(--sky);color:var(--ink);overflow:hidden;text-align:center}dialog::backdrop{background:#04120ccc}
+.ch{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;padding:0;margin:0 0 16px}.ch .re2{width:74px;height:74px}.gl{position:relative;background:var(--sel);border-radius:12px;padding:10px 12px;line-height:1.35}.gl::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--sel)}.gl b{display:block;font:700 19px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+dialog .ch{margin-bottom:14px}dialog .gl{background:var(--h3);color:var(--on3)}dialog .gl::before{border-right-color:var(--h3)}
 dialog[open]{max-height:calc(100dvh - 24px);overflow:hidden auto}
 .fg{display:block;height:min(240px,31vh);margin:-12px auto 8px;color:var(--ink);overflow:visible}.ry2{opacity:.13;transform-box:view-box;transform-origin:120px 130px;animation:gir 40s linear infinite}.fg.so .ry2{opacity:.07}.cu{animation:sub .9s cubic-bezier(.2,.9,.3,1.1) both}@keyframes gir{to{transform:rotate(360deg)}}@keyframes sub{from{transform:translateY(46px);opacity:0}}
 .re2{width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--ln)}.re2 svg{display:block;width:100%;height:100%}.di li[data-di]{cursor:pointer}
@@ -131,7 +133,7 @@ body{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:calc(1
 </div>
 <dialog id="fi" aria-labelledby="fi-t"></dialog>
 <nav><a href="#hoy">Hoy</a><a href="#camino">Camino</a><a href="#comida">Comida</a><a href="#plan">Plan</a><a href="#marcas">Marcas</a><a href="#carrera">Carrera</a></nav>
-<script src="local.js"></script><script src="plan.js"></script><script src="progreso.js"></script><script src="camino.js"></script><script src="paisajes.js"></script><script src="tema.js"></script><script src="figuras.js"></script><script src="alimentos.js"></script>
+<script src="local.js"></script><script src="plan.js"></script><script src="progreso.js"></script><script src="camino.js"></script><script src="paisajes.js"></script><script src="tema.js"></script><script src="figuras.js"></script><script src="semidioses.js"></script><script src="alimentos.js"></script>
 <script>{
 const {EX,FASES,TEST,LARGA,crear,km,dif,INI,CAR}=Plan,P=Progreso,$=s=>document.querySelector(s),v=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -195,7 +197,7 @@ function hoy(){const x=dias[sel-1],e=est(sel),h=hoyN(),dis=listo?'':' disabled',
  v.innerHTML=`${navDia(x,h)}
  <div class="wk">${dias.filter(y=>y.sem===x.sem).map(y=>pt(y,1)).join('')}</div>
  ${x.dow===0&&!(S['m'+iso(x.fecha)]&&!S['m'+iso(x.fecha)].del)?`<button class="sec" style="margin:-8px 0 20px" data-ma>${x.sem%4===1?'Hoy toca pesarte y medirte':'Hoy toca pesarte'}</button>`:''}
- <h2>${x.titulo}</h2><p class="facts soft">${f}</p>
+ <h2>${x.titulo}</h2><p class="facts soft">${f}</p>${charla(x,e.done)}
  ${duro?'<p class="tip" style="margin:0 0 14px">Tus dos últimas sesiones fueron muy duras. Hoy haz la versión corta.</p>':''}
  <p class="meta">${x.meta}</p>${x.fallo?`<p class="meta"><b>${x.fallo}</b> En lo demás, guarda 2 repeticiones.</p>`:''}${x.calienta?`<p class="soft">${x.calienta}</p>`:''}${x.nota?`<p class="tip">${x.nota}</p>`:''}${avisoG(x)}
  ${x.items.length?'<ul>'+x.items.map((i,j)=>fila(i,j,x,e,dis)).join('')+'</ul>':'<div style="height:18px"></div>'}
@@ -253,6 +255,10 @@ const colores=i=>{const c=Paisajes.PAISAJES[i].c;return c?['--sky','--ink','--h1
 function verDios(i){if(i===99){const D=$('#fi');D.style.cssText=colores(13);D.innerHTML=`<div>${Figuras.figura(12)}<h2 id="fi-t">Hades</h2><p>Rey del inframundo</p><p>Si dejas 4 entrenamientos seguidos sin completar, bajas con él. No pierdes tu porcentaje: con un solo día completado vuelves a la montaña.</p><button class="big" data-fc>Seguir</button><button class="sec" data-fp="13">Ver su reino</button></div>`;return abreD(D)}
  const h=hechos().size,q=Camino.fd(i+1,dias.length)-h,d=Camino.DIOSES[i],D=$('#fi');if(q<1)D.style.cssText=colores(i+1);D.innerHTML=`<div>${Figuras.figura(i,q>0)}<h2 id="fi-t">${d[0]}</h2><p>${d[1]}</p><p>${q<1?d[2]:`Te espera más arriba. Descubres su figura al llegar: ${dd(q)}.`}</p><button class="big" data-fc>Seguir</button><button class="sec" data-fp="${i+1}">Ver su paisaje</button></div>`;abreD(D)}
 $('#te').innerHTML=TEMPLO;
+// ---- semidiós que acompaña
+const semi=x=>Semi.quien(actual(),x,hechos().size);
+function charla(x,ok){const k=semi(x),o=Semi.S[k];return`<button class="ch" data-sd="${k}" aria-label="${o.n}: ${Semi.frase(k,x,ok).replace(/"/g,'')} Ver a ${o.n}"><span class="re2" style="background:${o.v}">${Semi.busto(k)}</span><span class="gl"><b>${o.n}</b>${Semi.frase(k,x,ok)}</span></button>`}
+function verSemi(k){const o=Semi.S[k],D=$('#fi'),x=dias[sel-1];D.innerHTML=`<div>${Semi.figura(k)}<h2 id="fi-t">${o.n}</h2><p>${o.q}</p><p>${Semi.frase(k,x,est(sel).done)}</p><button class="big" data-fc>Seguir</button></div>`;abreD(D)}
 // ---- guardias: la sesión pasa al descanso de la semana
 const dL=y=>`${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][y.dow]} ${y.fecha.getDate()}`;
 function botonG(x,e,dis){const lun=hoyN()-(hoyN()>0?(new Date().getDay()+6)%7:0);
@@ -270,7 +276,7 @@ function quitaG(){const gu=S.ajustes?.gu||[],i=gu.findLastIndex(g=>g[0]===sel);i
  const j=b?gu.findIndex((g,k)=>k>i&&g[0]===b):-1;if(j>=0){sel=b;pinta();return quitaG()}
  cambia('ajustes',o=>{o.gu=o.gu.filter((_,k)=>k!==i)});mueve(a,b);clP=claveP();dias=arma();pinta()}
 function fiesta(x,sale){const m=Camino.mensaje(x,dias,hechos()),D=$('#fi'),C=['#d2341a','#0f4f38','#fff3d4','#3f8a4b'];
- D.innerHTML=`<div class="cf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+9)%97}%;background:${C[i%4]};animation-delay:${(i*7%10)/12}s"></i>`).join('')}</div><div>${m.dios>=0?Figuras.figura(m.dios):''}${sale?'<p>¡Escapaste del inframundo! Ni Hades pudo contigo.</p>':''}<h2 id="fi-t">${m.t}</h2>${m.dt?`<p>${m.dt}</p>`:''}${m.rango?`<p>Subiste de rango: ${m.rango}</p>`:''}<div class="n">${pc(m.a)}</div><div class="br"><i style="width:${m.de}%"></i></div>${m.obs?`<p>Obstáculo superado: ${m.obs}</p>`:''}${m.jefe[1]?`<p>${Camino.quien(m.jefe[0],'')} pierde vida: le quedan ${m.jefe[1]}</p>`:`<p>¡Venciste ${Camino.quien(m.jefe[0],'a')}!</p>`}${m.racha>=3?`<p>${m.racha} días seguidos</p>`:''}<button class="big" data-fc>Seguir</button><button class="sec" data-fv>Ver mi camino</button></div>`;
+ D.innerHTML=`<div class="cf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+9)%97}%;background:${C[i%4]};animation-delay:${(i*7%10)/12}s"></i>`).join('')}</div><div>${m.dios>=0?Figuras.figura(m.dios):''}${m.dios>=0?'':charla(x,true).replace('<button','<div').replace('</button>','</div>').replace(/ data-sd="\w+"/,'')}${sale?'<p>¡Escapaste del inframundo! Ni Hades pudo contigo.</p>':''}<h2 id="fi-t">${m.t}</h2>${m.dt?`<p>${m.dt}</p>`:''}${m.rango?`<p>Subiste de rango: ${m.rango}</p>`:''}<div class="n">${pc(m.a)}</div><div class="br"><i style="width:${m.de}%"></i></div>${m.obs?`<p>Obstáculo superado: ${m.obs}</p>`:''}${m.jefe[1]?`<p>${Camino.quien(m.jefe[0],'')} pierde vida: le quedan ${m.jefe[1]}</p>`:`<p>¡Venciste ${Camino.quien(m.jefe[0],'a')}!</p>`}${m.racha>=3?`<p>${m.racha} días seguidos</p>`:''}<button class="big" data-fc>Seguir</button><button class="sec" data-fv>Ver mi camino</button></div>`;
  abreD(D);requestAnimationFrame(()=>requestAnimationFrame(()=>{D.querySelector('.br i').style.width=Math.max(m.a,1)+'%'}))}
 $('#fi').addEventListener('close',()=>{$('#fi').style.cssText=colores(actual())});
 $('#fi').addEventListener('click',e=>{const D=$('#fi');if(e.target===D||e.target.closest('button'))D.close();if(e.target.closest('[data-fv]'))location.hash='camino';const g=e.target.closest('[data-gd]'),q=e.target.closest('[data-fp]');if(g)guarda(sel,+g.dataset.gd);if(q){previa=+q.dataset.fp;pinta();scrollTo(0,0)}});
@@ -388,6 +394,7 @@ v.addEventListener('click',ev=>{const g=ev.target.closest('[data-di]');if(g)retu
  else if('ok'in d){if(!est(sel).done)marca(false)}
  else if('co'in d)marca(true);
  else if('un'in d){cambia('d'+sel,o=>{o.done=false;o.corta=false});pinta()}
+ else if(d.sd)verSemi(d.sd);
  else if('gu'in d)pideG();else if('gx'in d)quitaG();else if(d.cb)reclama(+d.cb);
  else if('ma'in d)location.hash='marcas';
  else if(d.tk){cambia('d'+sel,o=>{o.t={...o.t,[d.tk]:!o.t?.[d.tk]}});const x=dias[sel-1],it=x.items.find((q,j)=>q.id+j===d.tk);
