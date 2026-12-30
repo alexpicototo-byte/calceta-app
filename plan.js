@@ -40,6 +40,8 @@ fem:['Curl femoral en máquina','Sube con fuerza y baja en 2 segundos.','Bajadas
 banca:['Press de banca con barra','Muñecas rectas, pies firmes, la barra baja al pecho. Usa los topes de seguridad o pide que alguien te cuide.','Empujarte sobre muros',1],
 incl:['Press inclinado con mancuernas','Banco a unos 30 grados, codos sin abrirse del todo.','Empujarte sobre muros',1],
 tri:['Tríceps en polea','Codos quietos, estira del todo.','Terminar el empuje en paredes',1],
+mun:['Curl de muñeca','Sentado, antebrazo sobre el muslo y palma hacia arriba. Sube y baja solo la mano, lento y con poco peso. Si te molesta la muñeca, sáltalo.','Antebrazos y agarre',1],
+mui:['Curl de muñeca inverso','Igual, con la palma hacia abajo y menos peso. Si te molesta la muñeca, sáltalo.','Antebrazos equilibrados y muñecas firmes',1],
 trote:['Trote','Suave, para llegar al siguiente ejercicio con aire.','Correr entre obstáculos',0]
 };
 const FASES=[
@@ -78,13 +80,16 @@ function gym(L,w){
  const p=w<=12?0:w<=24?1:w<=36?2:3,b=Math.min(11,Math.floor((w-1)/4)),s=suave(w),circ=L==='C'&&p===3;
  let items=GYM[L][p].map(x=>{const star=x.endsWith('*'),[id,d]=star?[x.slice(0,-1)]:x.split(':');
   let dose=star?(id==='dom'?DOM:COL)[b]:d;return{id,dose:s||w<=2&&MUSC.includes(id)?BAJA(dose):dose}});
+
+ // antebrazos directos: miércoles al final, desde febrero, nunca al fallo y sin ellos en semana suave (tuvo tendinitis de muñeca)
+ const ante=L==='B'&&!s&&w>=5&&w<=44;if(ante)items.push({id:'mun',dose:'2×15'},{id:'mui',dose:'2×15'});
  const test=L==='A'&&TEST.includes(w);
  if(test)items=[{id:'dom',dose:'1 serie, todas las que puedas'},{id:'colg',dose:'1 vez, todo lo que aguantes'},...items.filter(i=>!['dom','neg','colg','mecate','toalla','pasa'].includes(i.id))];
  // última serie al fallo: solo aislamiento, desde febrero (semana 5), nunca en semana suave ni en las dos previas a afinar
  if(!s&&w>=5&&w<=44)for(const i of items)if(['curl','mart','tri'].includes(i.id)||i.id==='fem'&&w<=36)i.fallo=true;
  const alF=items.filter(i=>i.fallo).map(i=>EX[i.id][0].toLowerCase());
  const rondas=s?2:w<41?3:4;
- return{tipo:'gym',titulo:TIT[L],min:s?50:test?55:p===3||p===0?65:75,test,items,
+ return{tipo:'gym',titulo:TIT[L]+(ante?' y antebrazos':''),min:(s?50:test?55:p===3||p===0?65:75)+(ante?5:0),test,items,
   meta:circ?`Primero el press de banca y el tríceps, con su descanso. Luego un circuito con lo demás: ${rondas} rondas seguidas, 2 min de descanso entre rondas.`:
    test?'Hoy mides dominadas y agarre. Calienta bien, haz las dos pruebas y luego el resto con calma.':
    s?'Semana suave: misma técnica, una serie menos y nada al fallo.':

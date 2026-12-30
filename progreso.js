@@ -1,8 +1,8 @@
 // Recomendación por ejercicio según lo anotado antes. Sin DOM: lo usan index.html y las pruebas.
 (function(g){
 // subida normal en kg cuando toca subir
-const INC={sent:5,pm:5,rdl:5,pren:10,gem:5,zsaco:5,saco:5,hom:5,arr:5,banca:2.5,jal:2.5,fem:2.5,tri:2.5,remo:2,press:2,incl:2,zan:2,caj:2,granj:2,curl:1,mart:1};
-const MANC=['remo','press','incl','zan','caj','granj','curl','mart'];
+const INC={sent:5,pm:5,rdl:5,pren:10,gem:5,zsaco:5,saco:5,hom:5,arr:5,banca:2.5,jal:2.5,fem:2.5,tri:2.5,remo:2,press:2,incl:2,zan:2,caj:2,granj:2,curl:1,mart:1,mun:1,mui:1};
+const MANC=['remo','press','incl','zan','caj','granj','curl','mart','mun','mui'];
 const REP=['dom','flex','inv','rod'],SEG=['colg','toalla','plan','lat'];
 const num=s=>{const n=parseFloat(String(s??'').replace(',','.'));return n>0&&n<1000?n:0};
 const co=n=>String(Math.round(n*10)/10).replace('.',',');
