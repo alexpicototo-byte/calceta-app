@@ -22,3 +22,19 @@ document.addEventListener('change',async e=>{
  catch(x){di('Ese archivo no es una copia de esta app. No cambié nada.')}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+// Botón de instalación: solo se ve mientras la app está abierta como página.
+{
+const abierta=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let pide=null;
+const caja=document.createElement('div');caja.id='ins';caja.hidden=true;
+caja.style.cssText='padding:14px 16px;background:var(--sel);color:var(--ink)';
+caja.innerHTML='<button class="big" type="button">Instalar en este teléfono</button><p role="status" style="margin-top:8px"></p>';
+document.body.prepend(caja);
+const [b,t]=caja.children;
+const manual='Abre el menú de tu navegador (tres puntos o tres rayas), baja y toca "Agregar a pantalla principal" o "Agregar página a". La flecha de descargar no sirve: solo guarda una copia de la página.';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;t.textContent='';caja.hidden=abierta()});
+addEventListener('appinstalled',()=>{b.hidden=true;t.textContent='Lista. Busca el ícono de la montaña en tu teléfono y ábrela desde ahí.'});
+b.addEventListener('click',async()=>{if(!pide){t.textContent=manual;return}
+ const p=pide;pide=null;await p.prompt();const r=await p.userChoice;if(r.outcome!=='accepted')t.textContent=manual});
+caja.hidden=abierta();
+}
