@@ -32,6 +32,14 @@ vol:['Volteo de caucho','Empuja con las piernas, no con la espalda. Sin caucho: 
 oso:['Gateo de oso','Rodillas a un palmo del suelo, espalda plana.','Alambre de púas y malla',0],
 equi:['Equilibrio en un pie','Descalzo. Cuando sea fácil, cierra los ojos. Por pie.','Equilibrio y rodillos',0],
 burp:['Burpee con salto al frente','A ritmo que puedas sostener.','Levantarte y seguir, cansado',0],
+jal:['Jalón al pecho','Lleva la barra a la parte alta del pecho, sin echarte hacia atrás.','Ganar espalda para tus dominadas',1],
+curl:['Curl de bíceps','Codos pegados al cuerpo, baja lento. Con mancuernas suele molestar menos en las muñecas.','Trepar y cerrar las dominadas',1],
+mart:['Curl martillo','Palmas mirándose, sin balancear el cuerpo.','Bíceps y antebrazo para el agarre',1],
+pren:['Prensa de piernas','Baja hasta donde la espalda baja no se despegue del respaldo.','Subidas empinadas',1],
+fem:['Curl femoral en máquina','Sube con fuerza y baja en 2 segundos.','Bajadas y sprints sin lesiones',1],
+banca:['Press de banca con barra','Muñecas rectas, pies firmes, la barra baja al pecho. Usa los topes de seguridad o pide que alguien te cuide.','Empujarte sobre muros',1],
+incl:['Press inclinado con mancuernas','Banco a unos 30 grados, codos sin abrirse del todo.','Empujarte sobre muros',1],
+tri:['Tríceps en polea','Codos quietos, estira del todo.','Terminar el empuje en paredes',1],
 trote:['Trote','Suave, para llegar al siguiente ejercicio con aire.','Correr entre obstáculos',0]
 };
 const FASES=[
@@ -51,35 +59,36 @@ const SIM={38:1,41:2,43:3,45:4};
 const DOM=['5×2','6×2','5×3','6×3','5×4','6×4','5×5','6×5','5×6','5×6','5×6','4×5'];
 const COL=['3×15 s','3×20 s','3×25 s','3×30 s','3×35 s','3×40 s','4×40 s','3×50 s','3×55 s','3×60 s','3×60 s','2×60 s'];
 const GYM={
-A:[['dom*','neg:2×3','remo:3×10','colg*','granj:3×30 m','plan:3×30 s'],
-   ['dom*','remo:4×8','colg*','toalla:3×15 s','granj:4×40 m','rod:3×8'],
-   ['dom*','mecate:4×1 subida','remo:3×8','colg*','granj:4×50 m','rod:3×12'],
-   ['dom*','mecate:5×1 subida','pasa:4×1 pasada','colg*','granj:3×60 m','rod:3×12']],
-B:[['sent:3×8','rdl:3×8','zan:3×10','gem:3×12','lat:3×25 s'],
-   ['sent:4×6','pm:3×5','caj:3×10','gem:4×12','lat:3×35 s'],
-   ['sent:4×5','rdl:3×8','zsaco:3×12','baj:3×10','gem:4×15'],
-   ['sent:3×5','caj:3×12','salto:4×5','baj:3×10','gem:3×15']],
-C:[['flex:3×8','press:3×8','inv:3×8','saco:3×40 m','oso:3×10 m','equi:2×40 s'],
-   ['flex:4×10','press:3×8','hom:4×6','arr:4×20 m','oso:3×15 m','equi:3×40 s'],
-   ['press:3×8','vol:4×6','hom:4×8','arr:4×30 m','oso:3×20 m','burp:3×10'],
-   ['trote:400 m','saco:60 m','flex:12','colg:30 s','arr:30 m','oso:20 m','burp:8']]};
-const TIT={A:'Gimnasio A: tirón y agarre',B:'Gimnasio B: piernas',C:'Gimnasio C: carga y arrastre'};
+A:[['dom*','neg:2×3','remo:3×10','jal:3×10','colg*','granj:3×30 m','curl:3×12','plan:3×30 s'],
+   ['dom*','remo:4×8','jal:3×10','colg*','toalla:3×15 s','granj:4×40 m','curl:3×10','rod:3×8'],
+   ['dom*','mecate:4×1 subida','remo:3×8','jal:3×8','colg*','granj:4×50 m','mart:3×10','rod:3×12'],
+   ['dom*','mecate:5×1 subida','pasa:4×1 pasada','jal:2×8','colg*','granj:3×60 m','mart:2×10','rod:3×12']],
+B:[['sent:3×8','rdl:3×8','zan:3×10','pren:3×12','fem:3×12','gem:3×12','lat:3×25 s'],
+   ['sent:4×6','pm:3×5','caj:3×10','pren:3×10','fem:3×12','gem:4×12','lat:3×35 s','equi:2×40 s'],
+   ['sent:4×5','rdl:3×8','zsaco:3×12','baj:3×10','fem:3×10','gem:4×15'],
+   ['sent:3×5','caj:3×12','salto:4×5','baj:3×10','fem:2×10','gem:3×15']],
+C:[['banca:3×8','flex:3×8','press:3×10','tri:3×12','inv:3×8','saco:3×40 m','oso:3×10 m','equi:2×40 s'],
+   ['banca:4×6','incl:3×10','flex:2×12','press:3×8','tri:3×12','hom:4×6','arr:4×20 m','oso:3×15 m'],
+   ['banca:4×6','flex:3×12','press:3×8','tri:3×12','vol:4×6','hom:4×8','arr:4×30 m','oso:3×20 m'],
+   ['banca:3×5','tri:2×12','trote:400 m','saco:60 m','flex:12','colg:30 s','arr:30 m','oso:20 m','burp:8']]};
+const MUSC=['jal','curl','pren','fem','banca','incl','tri'];
+const TIT={A:'Gimnasio A: espalda, bíceps y agarre',B:'Gimnasio B: piernas',C:'Gimnasio C: pecho, tríceps y carga'};
 const BAJA=d=>d.replace(/^(\d+)×/,(m,s)=>Math.max(2,s-1)+'×');
 function gym(L,w){
  const p=w<=12?0:w<=24?1:w<=36?2:3,b=Math.min(11,Math.floor((w-1)/4)),s=suave(w),circ=L==='C'&&p===3;
  let items=GYM[L][p].map(x=>{const star=x.endsWith('*'),[id,d]=star?[x.slice(0,-1)]:x.split(':');
-  let dose=star?(id==='dom'?DOM:COL)[b]:d;return{id,dose:s&&!circ?BAJA(dose):dose}});
+  let dose=star?(id==='dom'?DOM:COL)[b]:d;return{id,dose:s||w<=2&&MUSC.includes(id)?BAJA(dose):dose}});
  const test=L==='A'&&TEST.includes(w);
  if(test)items=[{id:'dom',dose:'1 serie, todas las que puedas'},{id:'colg',dose:'1 vez, todo lo que aguantes'},...items.filter(i=>!['dom','neg','colg','mecate','toalla','pasa'].includes(i.id))];
  const rondas=s?2:w<41?3:4;
- return{tipo:'gym',titulo:TIT[L],min:s?40:p?60:50,test,items,
-  meta:circ?`Circuito: ${rondas} rondas seguidas de esta lista, 2 min de descanso entre rondas.`:
+ return{tipo:'gym',titulo:TIT[L],min:s?50:test?55:p===3||p===0?65:75,test,items,
+  meta:circ?`Primero el press de banca y el tríceps, con su descanso. Luego un circuito con lo demás: ${rondas} rondas seguidas, 2 min de descanso entre rondas.`:
    test?'Hoy mides dominadas y agarre. Calienta bien, haz las dos pruebas y luego el resto con calma.':
    s?'Semana suave: misma técnica, una serie menos y sin apretar.':
    w<=2?'Vuelves de una pausa: usa cerca de la mitad del peso que movías en diciembre.':
    'Elige un peso con el que termines cada serie pudiendo hacer 2 más. Descansa de 90 s a 2 min.',
   calienta:'Calienta 8 min: bicicleta o remo suave, círculos de muñecas y hombros, y una serie ligera del primer ejercicio.',
-  corta:circ?'2 rondas del circuito.':'Los 3 primeros ejercicios.'}}
+  corta:circ?'2 rondas del circuito.':L==='C'?p?'Press de banca, saco al hombro y arrastre.':'Press de banca, carga de saco y gateo.':'Los 3 primeros ejercicios.'}}
 const km=n=>String(n).replace('.',',')+' km';
 const metodo=w=>w<=4?'Trota 2 min y camina 1 min, hasta completar la distancia.':w<=8?'Trota 4 min y camina 1 min.':w<=12?'Trota 8 min y camina 1 min si lo necesitas.':'Trote continuo. Debes poder hablar en frases completas.';
 const descanso=(meta,extra)=>({tipo:'rest',titulo:'Descanso',min:0,items:[],meta:meta||'Descansar también cuenta. Camina un rato y duerme bien.',...extra});
@@ -108,7 +117,7 @@ function afinar(dow){return[
  ()=>carrera('Carrera suave',5,metodo(47)),
  ()=>({...gym('B',47),titulo:'Gimnasio B: ligero',min:35,items:[{id:'sent',dose:'2×5'},{id:'caj',dose:'2×8'},{id:'gem',dose:'2×12'},{id:'lat',dose:'2×30 s'}],meta:'Última sesión de piernas. Nada de llegar al límite.'}),
  ()=>carrera('Ritmo corto',4,'3 km suaves con 6 aceleraciones de 20 s y 1 km final muy suave.'),
- ()=>({...gym('C',36),test:false,titulo:'Gimnasio C: ligero',min:30,items:[{id:'saco',dose:'3×40 m'},{id:'oso',dose:'2×15 m'},{id:'flex',dose:'2×10'},{id:'equi',dose:'2×40 s'}],meta:'Movimientos sueltos y con poco peso.'}),
+ ()=>({...gym('C',36),test:false,titulo:'Gimnasio C: ligero',min:30,items:[{id:'banca',dose:'2×5'},{id:'saco',dose:'3×40 m'},{id:'oso',dose:'2×15 m'},{id:'flex',dose:'2×10'},{id:'equi',dose:'2×40 s'}],meta:'Movimientos sueltos y con poco peso.',corta:'Press de banca, carga de saco y gateo.'}),
  ()=>carrera('Tirada corta',6,'Suave, por tierra si puedes.'),
  ()=>descanso()][dow]()}
 function final(f){return[
