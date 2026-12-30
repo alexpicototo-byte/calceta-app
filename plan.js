@@ -145,5 +145,15 @@ function crear(ini,car){const a=D(ini),r=dif(a,D(car)),out=[];
   const x=q<7?final(q):q<14?afinar(dow):sesion(w,dow);
   out.push({...x,n:i+1,sem,fecha:f,dow,suave:q>=14&&suave(w),fase:q<14?4:sem<=12?0:sem<=24?1:sem<=36?2:3})}
  return out}
-g.Plan={EX,FASES,TEST,LARGA,crear,km,dif,INI:'2027-01-04',CAR:'2027-12-05'};
+// Guardias. gu: lista de [día con guardia, día de descanso que recibe la sesión o 0 si se pierde], en orden.
+const fijo=x=>({n:x.n,sem:x.sem,fecha:x.fecha,dow:x.dow,suave:x.suave,fase:x.fase});
+function cambiar(dias,gu){for(const[a,b]of gu||[]){const x=dias[a-1],y=b?dias[b-1]:null;
+  if(!x||x.tipo==='rest'||x.tipo==='race'||b&&(!y||y.tipo!=='rest'||y.sem!==x.sem))continue;
+  if(y)dias[b-1]={...x,...fijo(y),suave:x.suave,viene:a};
+  dias[a-1]={...descanso('Hoy tu trabajo es la guardia. Come, toma agua y duerme cuando puedas.'),...fijo(x),titulo:'Descanso por guardia',guardia:b,era:x.titulo}}
+ return dias}
+// días de descanso de esa semana que pueden recibir la sesión de n; nunca en los 7 días antes de la carrera
+function destinos(dias,n,hoy,hecho){const x=dias[n-1],l=dias.filter(y=>y.sem===x.sem&&y.n!==n&&y.tipo==='rest'&&y.guardia==null&&y.n>=hoy&&y.n<=dias.length-7&&!hecho(y.n));
+ const d=l.filter(y=>y.n>n);return d.length?d:l.reverse()}
+g.Plan={cambiar,destinos,EX,FASES,TEST,LARGA,crear,km,dif,INI:'2027-01-04',CAR:'2027-12-05'};
 })(typeof window==='undefined'?globalThis:window);
