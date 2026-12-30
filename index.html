@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Camino a La Calceta</title>
-<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Toda la app cambia de colores, dibujos e iconos según el dios griego alcanzado, con guiños a Percy Jackson: cinco misiones, collar de cuentas cabañas y semidioses que acompañan cada día con frases. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. La sección Camino muestra el Monte Olimpo con su templo, 12 dioses griegos que se encuentran cada 28 días, un paisaje distinto con cada uno, el inframundo de Hades, rangos de Mortal a Olímpico y un sendero que se llena con el porcentaje de días completados, 26 obstáculos por superar y mensajes de ánimo, como un juego. App de entrenamiento, OCR training tracker, tipo Spartan.">
+<meta name="claude:search" content="Plan de entrenamiento diario de 48 semanas para una carrera de obstáculos de montaña de 10 km. Toda la app cambia de colores, dibujos e iconos según el dios griego alcanzado, con guiños a Percy Jackson: cinco misiones, collar de cuentas, cabañas y semidioses que acompañan cada día con frases. Muestra la sesión de cada día y un botón para marcarla como completada, recomienda el peso o las repeticiones según la vez anterior, y guarda pesos, kilómetros, notas y pruebas. Incluye registro de comidas con calorías, cheat days, y peso y medidas con gráfica de evolución. La sección Camino muestra el Monte Olimpo con su templo, 12 dioses griegos que se encuentran cada 28 días, un paisaje distinto con cada uno, el inframundo de Hades, rangos de Mortal a Olímpico y un sendero que se llena con el porcentaje de días completados, 26 obstáculos por superar y mensajes de ánimo, como un juego. App de entrenamiento, OCR training tracker, tipo Spartan.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png"><meta name="theme-color" content="#0f4f38"><meta name="apple-mobile-web-app-title" content="La Calceta"><meta name="robots" content="noindex">
 <style>
@@ -289,7 +289,7 @@ function sel4(m){ // opción elegida de cada parte: la de hoy, la registrada o l
  return m.s.map((s,j)=>{const k=m.id+j;if(k in elige)return elige[k];
   for(let n=sel;n>0;n--){const r=com(n).m?.[m.id];if(r){const i=s.o.findIndex(o=>o[0]===r[j]?.n);return i<0&&n===sel&&r[j]===null?-1:Math.max(0,i)}}return 0})}
 const items=m=>sel4(m).map((i,j)=>i<0?null:it(m.s[j].o[i]));
-const LIBRE=43; // día 43 = 15 de febrero: primer cheat day posible
+const LIBRE=41; // día 41 = 13 de febrero: primer cheat day posible
 const mes=n=>dias[n-1].fecha.getFullYear()*12+dias[n-1].fecha.getMonth();
 const otroCh=n=>dias.find(x=>x.n!==n&&mes(x.n)===mes(n)&&com(x.n).ch);
 const todoDia=n=>[...Object.values(com(n).m||{}).flat().filter(Boolean),...(com(n).x||[])];
