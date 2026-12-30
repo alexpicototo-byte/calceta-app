@@ -85,7 +85,10 @@ const F=[
 function dibujo(i){const o=F[i],a=IZQ[o.i],b=DER[o.r],m=o.torso?'':o.ropa;
  return`${o.d}${o.h||''}${cuerpo(o)}${o.m}${brazo(a,o.piel,m)}${brazo(b,o.piel,m)}${cabeza(o)}${o.c(o)}${o.f}`}
 // i: 0 a 11 en el orden de Camino.DIOSES, 12 es Hades. sombra: solo la silueta
-function figura(i,sombra){const n=i;return`<svg class="fg${sombra?' so':''}" viewBox="0 0 240 280" role="img" aria-label="${sombra?'Silueta de un dios por descubrir':'Figura del dios'}"><g class="ry2" fill="currentColor">${R(18,k=>`<path transform="translate(120 130) rotate(${k*20})" d="M-9-230h18L0 0z"/>`)}</g><g class="cu"${sombra?` filter="url(#so${n})"`:''}>${sombra?`<filter id="so${n}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .09 0 0 0 1 0"/></filter>`:''}${dibujo(i)}</g>${sombra?'<text x="120" y="172" text-anchor="middle" font-size="64" font-weight="700" fill="#fff3d4" font-family="Barlow Condensed,sans-serif">?</text>':''}</svg>`}
+let nid=0;const FILTRO=n=>`<filter id="so${n}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .09 0 0 0 1 0"/></filter>`;
+// de pie en el paisaje, a la izquierda de la montaña
+function paisaje(i,sombra){const n=++nid;return`<g transform="translate(-2 163) scale(.6)"><g class="cu"${sombra?` filter="url(#so${n})"`:''}>${sombra?FILTRO(n):''}${dibujo(i)}</g></g>${i===10?'<path d="M-10 324q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V352H-10z" fill="#3aa9cf"/><path d="M-10 324q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#e9fbff" stroke-width="2"/>':''}`}
+function figura(i,sombra){const n=++nid;return`<svg class="fg${sombra?' so':''}" viewBox="0 0 240 280" role="img" aria-label="${sombra?'Silueta de un dios por descubrir':'Figura del dios'}"><g class="ry2" fill="currentColor">${R(18,k=>`<path transform="translate(120 130) rotate(${k*20})" d="M-9-230h18L0 0z"/>`)}</g><g class="cu"${sombra?` filter="url(#so${n})"`:''}>${sombra?`<filter id="so${n}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .09 0 0 0 1 0"/></filter>`:''}${dibujo(i)}</g>${sombra?'<text x="120" y="172" text-anchor="middle" font-size="64" font-weight="700" fill="#fff3d4" font-family="Barlow Condensed,sans-serif">?</text>':''}</svg>`}
 const retrato=i=>`<svg viewBox="78 30 84 84" aria-hidden="true">${dibujo(i)}</svg>`;
-g.Figuras={figura,retrato,n:F.length};
+g.Figuras={paisaje,figura,retrato,n:F.length};
 })(typeof window==='undefined'?globalThis:window);

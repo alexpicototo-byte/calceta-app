@@ -66,7 +66,7 @@ section>h2+p{margin:6px 0 18px}
 .ev{display:grid;margin-top:22px;border-top:2px solid var(--ink)}.ev button{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:8px;border-bottom:1px solid var(--line)}.ev button[aria-pressed=true]{background:var(--sel);font-weight:600}.ev b{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 #gr{display:block;width:100%;height:220px;touch-action:pan-y;margin-top:4px}#gr text{font:14px Barlow,sans-serif;fill:var(--soft)}#gl{margin-top:14px;font-weight:600}
 .pg{border-bottom:1px solid var(--line)}.pg summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 0;cursor:pointer;font-weight:600;line-height:1.25}.pg summary::-webkit-details-marker{display:none}.pg small{display:block;font-weight:400;font-size:14px}.pg summary b{font:700 23px/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}.pg .hh{padding-bottom:10px}.pg .hh>span{display:flex;justify-content:space-between;padding:4px 0}
-#mb .pls{transform:translate(262px,172px) scale(.42) translate(-262px,-172px)}
+.es .pls{transform:translate(262px,172px) scale(.64) translate(-262px,-172px)}#mb .pls{transform:translate(262px,172px) scale(.42) translate(-262px,-172px)}
 .es,#mt{--red:light-dark(#d2341a,#f0593c)}
 main h2::before{content:"";display:inline-block;width:.82em;height:.82em;margin-right:.28em;vertical-align:-.07em;background:var(--ln);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 main::after{content:"";display:block;height:92px;margin-top:34px;background:var(--line);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
@@ -80,7 +80,7 @@ main::after{content:"";display:block;height:92px;margin-top:34px;background:var(
 .es{position:relative;margin:0 calc(50% - min(50vw,280px));overflow:hidden;background:var(--sky)}.es svg{display:block;width:100%;height:auto}
 .ry{opacity:.3}#cy{pointer-events:none}.lu{display:none}.nb{fill:var(--nb,light-dark(#fffaf0,#7fa9a5));opacity:var(--no,.92);animation:flo 14s ease-in-out infinite alternate}.nb.b{animation-duration:19s;animation-direction:alternate-reverse}@keyframes flo{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
 @media(prefers-color-scheme:dark){.ry{opacity:.06}.lu{display:inline}.nb{opacity:var(--no,.45)}}
-.es{color:var(--ink)}.pc em{display:block;font-style:normal;font-size:15px}.pc button{margin-top:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:var(--sky);color:var(--ink);font:inherit;font-weight:600}
+.es{color:var(--ink)}.pc em{display:block;font-style:normal;font-size:15px}.vp{position:absolute;right:12px;top:14px;z-index:1;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:var(--sky);color:var(--ink);font:inherit;font-weight:600}
 .ol{animation:flo 5s ease-in-out infinite alternate}.ol.r{animation-direction:alternate-reverse}.fl{animation:fla 1.1s ease-in-out infinite alternate;transform-origin:0 0}@keyframes fla{to{transform:scale(.9,1.12)}}.ra{animation:rel 5s infinite}@keyframes rel{0%,88%,94%{opacity:1}91%,97%{opacity:.25}}
 .ha{margin:0 calc(50% - min(50vw,280px));padding:16px;background:#1d0e20;color:#f3e6f0}.gd.ha0 .c{fill:#43203f;stroke:#7fe3c6;stroke-width:2.5}
 @media(prefers-reduced-motion:reduce){.ol,.fl,.ra,.nb{animation:none}}
@@ -161,11 +161,12 @@ let pintado=null;
 const actual=()=>previa??(caido()?13:Camino.nd(hechos().size,dias.length));
 const icoN=i=>i===13?99:i-1,PINO='<path d="M12 2 7 9h3l-5 6h4l-5 5h16l-5-5h4l-5-6h3zM12 20v3"/>',icoE=i=>i?(i===13?Camino.HADES[2]:Camino.DIOSES[i-1][3]):PINO;
 // viste toda la app con el dios actual
+const dios=i=>i?Figuras.paisaje(i-1,i<13&&i>Camino.nd(hechos().size,dias.length)):'';
 function viste(){const i=actual();if(i===pintado)return;pintado=i;const E=Paisajes.PAISAJES[i],r=document.documentElement;
  for(const[k,x]of Object.entries({'--bg':0,'--ink':0,'--soft':0,'--line':0,'--sel':0,'--ln':0,'--red':0,'--onred':0,'--ok':0,'--sky':0,'--h1':0,'--h2':0,'--h3':0}))r.style.removeProperty(k);
  for(const p of Tema.css(E.c,E.a).split(';').filter(Boolean)){const k=p.indexOf(':');r.style.setProperty(p.slice(0,k),p.slice(k+1))}
  r.style.setProperty('--ic',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icoE(i)}</svg>`)}")`);
- $('#top').style.cssText=$('#fi').style.cssText=colores(i);$('#mb').innerHTML=E.b;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=E.c?E.c[4]:'#0f4f38'}
+ $('#top').style.cssText=$('#fi').style.cssText=colores(i);$('#mb').innerHTML=E.b+dios(i);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=E.c?E.c[4]:'#0f4f38'}
 function cab(){viste();const pi=actual();$('#dp').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icoE(pi)}</svg><span>${Paisajes.PAISAJES[pi].n}</span>${previa!=null?'<button data-vp>Volver al mío</button>':''}`;
  const cb=casita();$('#yo').lastElementChild.outerHTML=cb==null?'<circle cy="-21" r="4" fill="var(--path)"/>':`<g transform="translate(-7.500 -28.500) scale(.63)" fill="none" stroke="var(--path)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${icoE(icoI(cb))}</g>`;
  const h=hoyN(),N=dias.length,ok=dias.filter(x=>est(x.n).done),q=N-h,k=dias.reduce((a,x)=>a+(est(x.n).done?+String(est(x.n).km||'').replace(',','.')||0:0),0);
@@ -219,9 +220,9 @@ function collar(g){const Q=[];let s=0,ax=4,ay=6;for(let k=0;k<=200;k++){const t=
 function reclama(d){cambia('ajustes',o=>{o.cab=d});pinta();const D=$('#fi'),n=d===99?'Hades':Camino.DIOSES[d][0],k=Camino.CABANA.indexOf(d)+1;D.innerHTML=`<div>${sello(d,'si big2')}<h2 id="fi-t">${d===4||d===9?`${n} te abre su cabaña`:`¡${n} te ha reclamado!`}</h2><p>Su símbolo brilla sobre tu cabeza. Tu lugar está en la cabaña ${k}.</p><button class="big" data-fc>Seguir</button></div>`;abreD(D)}
 function camino(){const H=hechos(),h=H.size,N=dias.length,p=Camino.pct(h,N),k=Camino.sup(h,N),g=Camino.nd(h,N);let r=0,n=Math.max(0,...H);if(n>=Math.min(hoyN(),N+1)-1)while(H.has(n)){r++;n--}
  const fa=listo?Camino.faltas(dias,H,hoyN()):0,cae=fa>=4,ip=previa??(cae?13:g),E=Paisajes.PAISAJES[ip];
- v.innerHTML=`<div class="es" style="${colores(ip)}"><div class="pc"><b>${pc(p)}</b><span>${h} de ${N} días</span><em>${E.n}</em>${previa!=null?'<button data-vp>Volver a mi paisaje</button>':''}</div>
+ v.innerHTML=`<div class="es" style="${colores(ip)}"><div class="pc"><b>${pc(p)}</b><span>${h} de ${N} días</span><em>${E.n}</em></div>${previa!=null?'<button class="vp" data-vp>Volver al mío</button>':''}
  <svg id="ca" viewBox="0 0 360 800" role="img" aria-label="Subida al Monte Olimpo: ${pc(p)} completado">
- ${E.b}
+ ${E.b}${dios(ip)}
  <path d="M0 520C90 420 160 290 222 172H302Q318 200 330 262T360 350V670H0Z" fill="var(--h2)"/>
  <path d="M302 172Q318 200 330 262T360 350V670H336Q356 560 338 430T312 262Q296 200 284 172Z" fill="var(--h3)" opacity=".4"/>
  <path d="M222 172H302Q312 190 320 222L306 208 296 230 282 204 270 222 254 200 240 226 226 208 200 232Q208 188 222 172Z" fill="var(--path)" opacity=".55"/>
