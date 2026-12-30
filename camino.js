@@ -2,6 +2,8 @@
 (function(g){
 // los 26 obstáculos de la edición 2023; se superan uno a uno según los días completados
 const OBS=['El pozo','Malla','Paredes','Carga de sacos','Rodillos','Tobogán','Puente tibetano','Potrero','Rampeo','Volteo de caucho','Atlas','Halón de troncos','Prisionero','Malla tipo A','Romp Climb','Pesca de caucho','Monkey Step','Multigrip','Tomahawk','Equilibrio','Kung Fu Panda','Bolas criollas','Malla de caucho','Balance','Paint Ball','Pool Rafting'];
+// nombre mítico de cada obstáculo, en el mismo orden
+const MITO=['La entrada al Laberinto','La red de Hefesto','Los muros de Troya','El jabalí de Erimanto','Las rocas que chocan','La caída al Tártaro','Escila y Caribdis','Los establos de Augías','La cueva de Polifemo','La rueda de Ixión','El peso del cielo','El remolque del Argo','Las cadenas de Prometeo','La tela de Aracne','El muro de lava','La captura de Cerbero','El vuelo de Blackjack','Las cabezas de la Hidra','El hacha del Minotauro','El hilo de Ariadna','El león de Nemea','La manzana de la discordia','Las serpientes de Medusa','Las alas de Ícaro','Captura la bandera','El cruce del Estigia'];
 const MSG={
 gym:['¡Eso fue fuerza de verdad! Un día menos para La Calceta.','Sesión hecha. Cada serie de hoy te sube un muro en diciembre.','¡Bien ahí! Ese peso ya no te asusta tanto.','Atlas carga el cielo. Tú hoy cargaste lo tuyo.','Hoy te ganaste comida azul.','Cumpliste. El mecate de La Calceta empieza a temblar.','Quirón te vio desde la arena y sonrió.','¡Listo el gimnasio! Ahora come bien y descansa.','Hércules tuvo doce trabajos. Hoy tú cumpliste el tuyo.','Clarisse ya quiere la revancha contigo.','Un ladrillo más. Así se construye un cuerpo que aguanta 10 km de montaña.','¡Vas muy bien! La constancia pesa más que cualquier mancuerna.','En la fragua de Hefesto ya se oye tu nombre.','Sesión hecha. Contracorriente ya volvió sola a tu bolsillo.','Hoy sumaste. Mañana lo vas a notar, y en diciembre todavía más.'],
 run:['¡Buenas piernas! Un día menos y un tramo más arriba.','Kilómetros en el bolsillo. La montaña se hace más pequeña.','Aquiles, el de los pies ligeros, tiene competencia.','Corriste como si te persiguiera una Furia.','¡Lo lograste! El que corre hoy, sube mañana.','Respira, que ya está hecho. ¡Qué buen trabajo!','Hermes volteó a ver quién venía detrás.','Paso a paso se llega a la cima. Hoy diste unos cuantos.','Cruzaste la Colina Mestiza antes que el monstruo.','¡Vas perfecto! Tu corazón también está entrenando.','Hoy no te alcanzaba ni el Minotauro.','Blackjack dice que ya no lo necesitas, jefe.','Otra carrera completada. Bejuma está un poco más cerca.','Hoy le ganaste a la flojera. Eso también entrena.'],
@@ -39,7 +41,7 @@ function mensaje(x,dias,hechos){const N=dias.length,h=hechos.size,a=pct(h-1,N),b
  const tipo=x.guardia!=null?'guardia':x.tipo==='race'?'race':x.sim?'sim':x.test?'test':x.tipo,L=MSG[tipo];
  const igual=dias.filter(y=>hechos.has(y.n)&&(y.guardia!=null?'guardia':y.tipo==='race'?'race':y.sim?'sim':y.test?'test':y.tipo)===tipo).length;
  let r=0;for(let n=x.n;hechos.has(n);n--)r++;
- const o=sup(h,N)>sup(h-1,N)?OBS[sup(h,N)-1]:'',hito=HITO.find(z=>a<z[0]&&b>=z[0]);
+ const o=sup(h,N)>sup(h-1,N)?MITO[sup(h,N)-1]:'',hito=HITO.find(z=>a<z[0]&&b>=z[0]);
  const ult=x.fase<4&&dias.filter(y=>y.fase===x.fase).every(y=>hechos.has(y.n));
  const D=nd(h,N)>nd(h-1,N)?nd(h,N)-1:-1,esp=x.tipo==='race'?L[0]:h===1?'¡Primer día completado! Los dioses ya te vieron empezar a subir.':ult?FASE[x.fase]:hito?hito[1]:'';
  const t=esp||(D>=0?DIOSES[D][2]:L[(igual-1)%L.length]);
@@ -47,5 +49,5 @@ function mensaje(x,dias,hechos){const N=dias.length,h=hechos.size,a=pct(h-1,N),b
 // entrenamientos seguidos sin completar antes de hoy; con 4 o más, el marcador baja con Hades
 function faltas(dias,hechos,hoy){let r=0;if(hechos.has(hoy))return 0;for(let n=Math.min(hoy-1,dias.length);n>0&&!hechos.has(n);n--)if(dias[n-1].tipo!=='rest')r++;return r}
 const HADES=['Hades','Rey del inframundo','<path d="M12 22V9M6 3v4c0 4 3 5 6 5s6-1 6-5V3M4 5l2-3 2 3M16 5l2-3 2 3M9 17h6"/>'];
-g.Camino={MISION,quien,CABANA,faltas,HADES,OBS,DIOSES,nd,fd,rango,pct,sup,falta,mensaje};
+g.Camino={MITO,MISION,quien,CABANA,faltas,HADES,OBS,DIOSES,nd,fd,rango,pct,sup,falta,mensaje};
 })(typeof window==='undefined'?globalThis:window);
