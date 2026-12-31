@@ -1,0 +1,26 @@
+/* Tema de ballet. Solo actúa con la clase "ba" en <html>. */
+:root.ba:root{color-scheme:light;--bg:#f7ebdc;--ink:#352a27;--dim:#6f6158;--rule:#f0dcc0;--soft:#fffcf7;--yel:#f7bfc4;--dark:#352a27;--blue:#9c3a50;--link:#9c3a50;--a:#e07a8b;--a2:#9c3a50;--h:#f2a9b4;--bad:#b3261e}
+.ba body{font-family:Nunito,system-ui,sans-serif}
+.ba h1{font:400 34px/1.15 Parisienne,cursive}.ba h2,.ba #tot,.ba .b strong,.ba .av b,.ba .res .fin,.ba .con2 b,.ba .vs b,.ba .acts button{font-family:Gabriela,Georgia,serif;font-weight:400}
+.ba h2{font-size:23px}.ba #tot{letter-spacing:0;font-size:clamp(36px,12vw,60px)}.ba header .dim{color:var(--dim)}
+.il{display:none}.ba .il{display:block}.il svg{display:block;width:100%;height:auto}.ba #il-esc{margin:14px -16px 0}.ba #il-esc svg{height:clamp(270px,72vw,420px)}.ba #ini>.il,.ba #il-tie,.ba #il-ano{margin:22px -16px 0}
+.ba .uni{background:#ffffff90}.ba .uni [aria-pressed=true],.ba .go{background:var(--a2);color:#fff}
+.ba .acts .i{background:var(--a2)}.ba .acts .g{background:#fffcf7;color:var(--a2);border:1.5px solid var(--a2)}.ba .acts .c{border:1.5px solid var(--a2);color:var(--ink)}
+.ba .b{color:var(--ink);padding-inline:20px 14px;border-radius:0;background:radial-gradient(circle at 0 50%,transparent 0 9px,var(--c) 9.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 0 9px,var(--c) 9.5px) right/51% 100% no-repeat}
+.ba .b[data-mo]{--c:#fbd98f!important}.ba .b[data-mo=Bs]{--c:#f2a9b4!important}.ba .b[data-mo=USDT]{--c:#c6d9ad!important}.ba .b[data-mo=USD]{--c:#f3d9b8!important}
+.fc{display:block;width:56px;height:56px;flex:none}.fc svg{display:block;width:100%;height:100%;border-radius:50%}
+.ba .av{background:#fffcf7;color:var(--ink);border:0;padding:14px 16px;overflow:hidden}.ba #avs .av{padding:0;display:grid;grid-template-columns:112px 1fr}.ba .av>div:last-child{padding:14px}.ba .av b{color:#9c3a50}.ba .av button{background:var(--a2);color:#fff}
+.lf{background:#f7bfc4;display:flex;align-items:flex-end}.lf .fc{width:100%;height:auto}.lf .fc svg{border-radius:0}
+.ba .rosa{--k:#fde7e8;--h:#f2a9b4;--rule:#f8d0d3;--a:#e07a8b;--a2:#9c3a50;--blue:#e07a8b;--link:#9c3a50;--hi:#352a27;--g:#f2a9b4}.ba .lila{--k:#fdeee6;--h:#f7bfc4;--rule:#f6d9cf;--a:#e07a8b;--a2:#9c3a50;--blue:#e07a8b;--link:#9c3a50;--hi:#352a27;--g:linear-gradient(90deg,#f3d9b8,#f7bfc4)}.ba .menta{--k:#f0f6e6;--h:#c6d9ad;--rule:#c6d9ad;--a:#7fa052;--a2:#4a6628;--blue:#7fa052;--link:#4a6628;--hi:#352a27;--g:#c6d9ad}.ba .cielo{--k:#fbe6e8;--h:#9c3a50;--rule:#f3c9ce;--a:#9c3a50;--a2:#9c3a50;--blue:#9c3a50;--link:#9c3a50;--hi:#fffcf7;--g:#9c3a50}.ba .durazno{--k:#fcf0df;--h:#ecc9a0;--rule:#f0dcc0;--a:#c98a4a;--a2:#85511f;--blue:#c98a4a;--link:#85511f;--hi:#352a27;--g:#ecc9a0}.ba .crema{--k:#fef4d9;--h:#fbd98f;--rule:#f8e0a8;--a:#d99a2b;--a2:#80590e;--blue:#d99a2b;--link:#80590e;--hi:#352a27;--g:#fbd98f}
+.ba .bl:is(.rosa,.lila,.menta,.cielo,.durazno,.crema){background:var(--k);border-radius:20px;overflow:hidden;padding:0 14px 16px;margin-top:22px}.ba .bl:is(.rosa,.lila,.menta,.cielo,.durazno,.crema)>h2:first-child{background:var(--g);color:var(--hi);margin:0 -14px 14px;padding:13px 16px}
+.ba .bl .res,.ba .bl .nota{background:#fffcf7}.ba .bl .bar{background:var(--rule)}.ba .cat .bar i{background:var(--a)}.ba .cat[style*="--bad"] .bar i{background:var(--bad)}.ba .bl .cols i{background:#fffcf7}
+.ba .con2{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}.ba .con2 b,.ba .vs b{font-size:19px;line-height:1.2;display:block}
+.ba .cc{display:grid;grid-template-columns:56px 1fr;gap:12px;border-bottom:1px solid var(--rule)}.ba .cz{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}.ba .zp svg{height:88px;width:62px;margin:0}
+.vs{background:#fffcf7;border:1px solid var(--rule);border-radius:16px;overflow:hidden}.vs svg{display:block;width:100%}.vs>div{padding:14px 16px}
+.ba #otrod{margin-top:10px;width:100%;background:var(--g);font-weight:700}
+.ba .cu{background:var(--a2);color:#fff}.ba .ch [aria-pressed=true]{background:var(--a2);outline-color:var(--h)}
+.ba nav{background:#fffcf7}.ba nav button{border-top:4px solid var(--h)}.ba nav [aria-current=page]{background:var(--g);color:var(--hi)}
+.ba .bl input,.ba .bl select,.ba .bl textarea{background:#fffcf7}
+
+.ba dialog{background:#fffcf7}.ba .acts .i,.ba .av button{background:#f2a9b4;color:#352a27}.ba .bl .acts .i{background:var(--a2);color:#fffcf7}
+.ba .res .fila>:last-child,.ba .cat .fila>:last-child{white-space:nowrap;flex:none}.ba .res .fin span:last-child{font-size:22px}

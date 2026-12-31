@@ -1,0 +1,6 @@
+const V='reales-4625353e6b',F=["./", "app.js", "cuentas.js", "dibujos.js", "figtree-latin-400-normal.woff2", "figtree-latin-500-normal.woff2", "figtree-latin-600-normal.woff2", "figtree-latin-800-normal.woff2", "gabriela-latin-400-normal.woff2", "icono-192.png", "icono-512.png", "index.html", "local.js", "manifest.webmanifest", "nunito-latin-400-normal.woff2", "nunito-latin-600-normal.woff2", "nunito-latin-700-normal.woff2", "nunito-latin-800-normal.woff2", "parisienne-latin-400-normal.woff2", "tema.css", "tema.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('reales-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ if(u.pathname.includes('/_blob/'))return e.respondWith(caches.open('fotos-reales').then(c=>c.match(u.href)).then(r=>r||new Response('',{status:404})));
+ e.respondWith(caches.open(V).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});

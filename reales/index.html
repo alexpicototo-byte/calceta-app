@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mis reales</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><link rel="icon" href="icono-192.png"><meta name="theme-color" content="#f7bfc4"><meta name="apple-mobile-web-app-title" content="Mis reales"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(figtree-latin-400-normal.woff2)}@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(figtree-latin-500-normal.woff2)}@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(figtree-latin-600-normal.woff2)}@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(figtree-latin-800-normal.woff2)}@font-face{font-family:Gabriela;font-weight:400;font-display:swap;src:url(gabriela-latin-400-normal.woff2)}@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(nunito-latin-400-normal.woff2)}@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(nunito-latin-600-normal.woff2)}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-latin-700-normal.woff2)}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(nunito-latin-800-normal.woff2)}@font-face{font-family:Parisienne;font-weight:400;font-display:swap;src:url(parisienne-latin-400-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15130c);--ink:light-dark(#17140a,#f7f3e6);--dim:light-dark(#625d4d,#b5ae99);--rule:light-dark(#e6e1d2,#38342a);--soft:light-dark(#f6f3e9,#242118);--yel:#ffd43b;--dark:#17140a;--blue:#1f3fae;--link:light-dark(#1f3fae,#a9bbff);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}h1{font-size:17px;font-weight:800}h2{font-size:22px;font-weight:800;line-height:1.15;margin:30px 0 12px}
+.dim{color:var(--dim);font-size:14px}.bad{color:var(--bad)}
+.in,main{max-width:720px;margin:auto;padding-inline:16px}main{padding-bottom:140px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:12px;flex:none}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input,select,textarea{width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+label,.lb{display:block;font-size:14px;font-weight:600;margin-top:16px}
+label>input,label>select,label>textarea{margin-top:6px;font-weight:400;font-size:16px}
+.go{background:var(--dark);color:#fff;font-weight:600;padding-inline:20px}
+:root:not([data-theme=light]) .go{border:1px solid #ffffff40}
+.sec{color:var(--link);font-weight:600;padding-inline:0}
+header{background:var(--yel);color:var(--dark);padding-block:14px 22px}header .dim{color:#4d451c}
+#tot{font-size:clamp(40px,13.5vw,68px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-top:2px;overflow-wrap:anywhere}
+.fila{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.uni{display:flex;gap:4px;margin-top:10px;background:#17140a14;border-radius:12px;padding:3px;width:max-content}
+.uni button{padding:0 13px;font-size:14px;font-weight:600;border-radius:10px;min-height:44px}.uni [aria-pressed=true]{background:var(--dark);color:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.acts button{min-height:58px;font-weight:800;font-size:18px;border-radius:14px}
+.acts .i{background:var(--blue);color:#fff}.acts .g{background:var(--dark);color:#fff}.acts .c{grid-column:1/-1;min-height:46px;font-size:16px;font-weight:600;border:2px solid var(--dark)}
+.bil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.b{position:relative;overflow:hidden;text-align:left;min-height:112px;padding:12px 14px;border-radius:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:repeating-radial-gradient(circle at 104% 108%,#ffffff24 0 1.5px,transparent 1.5px 9px),var(--c)}
+.b span{font-size:14px;font-weight:600}.b strong{font-size:clamp(18px,5.6vw,24px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}.b small{font-size:13px;display:block;margin-top:3px}
+.av{background:var(--dark);color:#fff;border-radius:14px;padding:14px 16px;margin-top:16px;border:1px solid #ffffff30}.av b{display:block;font-size:18px;font-weight:800;line-height:1.25}.av p{margin-top:3px}.av button{background:var(--yel);color:var(--dark);font-weight:800;margin-top:10px}
+.res{background:var(--soft);border-radius:14px;padding:16px}.res .fila{padding:7px 0}.res .fin{border-top:2px solid var(--ink);margin-top:6px;padding-top:12px;font-weight:800;font-size:18px}.res .fin span:last-child{font-size:26px;line-height:1.1;text-align:right}
+.cat{padding:12px 0}.cat b{font-size:17px;font-weight:600}.cat .q{font-weight:800;font-size:18px}
+.bar{height:16px;border-radius:5px;background:var(--soft);overflow:hidden;margin:7px 0 5px}.bar i{display:block;height:100%;background:var(--c)}
+.it{display:flex;width:100%;justify-content:space-between;gap:12px;text-align:left;border-radius:0;padding:11px 0;border-bottom:1px solid var(--rule)}
+.it b{display:block;font-weight:600;overflow-wrap:anywhere}.it>:last-child{text-align:right;flex:none;max-width:50%}
+.pg{border-bottom:1px solid var(--rule);padding:14px 0}.pg b{font-weight:800;font-size:17px}.pg .ac{display:flex;gap:18px;align-items:center;margin-top:6px;flex-wrap:wrap}.pg .go{min-height:44px}.cu{display:inline-block;background:var(--yel);color:var(--dark);font-weight:800;border-radius:8px;padding:5px 10px;margin:8px 0 2px}.pg svg{display:block;width:100%;height:44px;margin-top:8px}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;margin-top:16px;align-items:end}.cols span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--dim)}.cols i{display:block;position:relative;border-radius:4px 4px 0 0;background:var(--soft);border:1.5px dashed var(--dim);border-bottom:0;min-height:2px}.cols u{position:absolute;inset:auto 0 0;background:var(--blue);border-radius:3px 3px 0 0}.ley{display:flex;gap:16px;font-size:14px;color:var(--dim);margin-top:8px}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--blue)}.ley span+span i{background:var(--soft);border:1.5px dashed var(--dim)}
+.nota{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.op{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}.op>b{font-size:20px;font-weight:800;text-align:right}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.tas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tas b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);z-index:5}
+nav .in{display:grid;grid-template-columns:repeat(6,auto);padding:6px;gap:0;justify-content:space-between}
+nav button{padding:0 7px;font-size:13px;font-weight:600;min-height:50px;color:var(--dim)}nav [aria-current=page]{background:var(--yel);color:var(--dark)}
+dialog{border:0;border-radius:18px;padding:20px 16px;width:min(480px,calc(100vw - 16px));max-height:calc(100% - 16px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b0a05b8}dialog h2{margin:0 0 4px;font-size:26px}
+.gr{font-size:34px!important;font-weight:800!important;min-height:66px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ch button{border:1px solid var(--rule);font-weight:600;font-size:15px}.ch [aria-pressed=true]{background:var(--c,var(--dark));color:#fff;border-color:transparent;outline:2px solid var(--ink);outline-offset:1px}
+.acc{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.acc .bad{margin-right:auto;padding-inline:0}
+.wf{display:block;width:100%;height:190px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:14px;margin-bottom:12px}.wf[hidden]{display:none}
+.pct{display:grid;grid-template-columns:minmax(0,1fr) 74px 44px;gap:8px;margin-top:10px;align-items:center}.pf{grid-template-columns:minmax(0,1fr) 44px}.pct button{padding:0;font-size:22px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px}.ck input{width:22px;min-height:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}
+#toast{pointer-events:none;position:fixed;left:50%;translate:-50% 0;bottom:76px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:8px;z-index:9;width:max-content;max-width:calc(100vw - 24px)}#toast button{pointer-events:auto;font-weight:800;text-decoration:underline;padding:0 6px}
+a{color:var(--link);font-weight:600}
+nav{padding-bottom:env(safe-area-inset-bottom,0px)}header{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+</style><link rel="stylesheet" href="tema.css"></head><body>
+<header><div class="in"><div class="fila"><h1>Mis reales</h1><span class="dim" id="hoyes"></span></div>
+<div id="cab"><p style="margin-top:14px">Tienes en total</p><p id="tot">…</p><div class="uni" id="uni" role="group" aria-label="Ver los montos en"></div>
+<div class="acts"><button type="button" class="i" data-a="ingreso">+ Ingreso</button><button type="button" class="g" data-a="gasto">− Gasto</button><button type="button" class="c" data-a="cambio">Cambié una moneda por otra</button></div></div></div></header>
+<main>
+<p id="est" class="nota" role="status">Cargando tus datos…</p>
+<section id="v-inicio"><form id="vac" hidden><h2>¿Cuánto tienes hoy?</h2><p class="dim">Pon lo que tengas en cada moneda y deja vacío lo demás.</p><div id="vacc" class="par"></div><div class="acc"><button class="go">Empezar</button></div></form>
+<div id="avs"></div><div id="ini"></div></section>
+<section id="v-pagos" hidden><h2>Pagos fijos</h2><p class="dim">Se descuentan de una vez de lo que puedes gastar.</p><div class="acts"><button type="button" class="i" data-np="sub">+ Suscripción</button><button type="button" class="g" data-np="cashea">+ Cashea</button></div><div id="pgs"></div></section>
+<section id="v-cats" hidden><h2>Tus categorías</h2><div id="cts"></div><div class="fila" style="margin-top:12px;flex-wrap:wrap"><button type="button" class="sec" id="edsob">Cambiar categorías y porcentajes</button><button type="button" class="sec" id="pasar">Guardar o sacar ahorro</button></div></section>
+<section id="v-deseos" hidden><h2>Lista de deseos</h2><div id="dsr"></div><div class="acts"><button type="button" class="i" data-nd="1">+ Deseo</button><button type="button" class="g" id="regl">Mis reglas</button></div><div id="dsl"></div></section>
+<section id="v-ano" hidden><div class="fila" style="margin-top:14px"><button type="button" class="sec" id="yant">Anterior</button><h2 id="ynom" style="margin:0"></h2><button type="button" class="sec" id="ysig">Siguiente</button></div><div id="yres"></div></section>
+<section id="v-hist" hidden><h2>Historial</h2><div class="fila" style="margin-top:14px"><button type="button" class="sec" id="mant">Anterior</button><b id="mnom"></b><button type="button" class="sec" id="msig">Siguiente</button></div><div id="mres"></div><label>Buscar<input id="bus" type="search" placeholder="Nota, categoría o moneda"></label><div id="mlis"></div></section>
+<section id="v-mas" hidden><h2>Diseño</h2><div class="ch" role="group" aria-label="Diseño"><button type="button" data-tm="ba">Ballet</button><button type="button" data-tm="am">Amarillo</button></div><h2>Historial</h2><button type="button" class="sec" data-v="hist">Ver todos los movimientos</button><h2>Tasas</h2><div id="tas"></div>
+<h2>¿Cómo me conviene pagar?</h2><div class="par"><label>Precio<input id="pp" inputmode="decimal" autocomplete="off" value="20"></label><label>En<select id="pm"><option value="BCV">$ a tasa BCV</option><option value="EUR">€ a tasa BCV</option><option value="Bs">Bolívares</option><option value="USDT">$ en efectivo</option></select></label></div><label>Precio si pagas en efectivo, en $ (opcional)<input id="pe" inputmode="decimal" autocomplete="off"></label><div id="pres"></div>
+<h2>Tus monedas y cuentas</h2><p>Para corregir un saldo, toca su tarjeta en Inicio.</p><button type="button" class="sec" id="nuevac">Agregar otra cuenta</button>
+<h2>Copia de tus datos</h2><p>Tus datos viven solo en este teléfono. Saca una copia una vez al mes y guárdala en tu correo o en la nube.</p><button type="button" class="go" id="sacar" style="margin-top:10px">Sacar una copia</button><label>Recuperar desde un archivo<input type="file" id="poner" accept=".json,application/json"></label><p class="dim" style="margin-top:14px">También puedes pasar los datos como texto:</p><button type="button" class="sec" id="copiar">Copiar mis datos</button><label>Recuperar una copia<textarea id="pegar" rows="2" placeholder="Pega aquí el texto de la copia" autocomplete="off"></textarea></label><button type="button" class="sec" id="recup">Recuperar</button>
+<h2>Cómo se calcula</h2><p>El total se mide a tasa USDT, que es lo que de verdad obtienes al cambiar. Un dólar en efectivo cuenta como 1 USDT. Cada movimiento guarda la tasa de su día.</p></section>
+</main>
+<nav><div class="in"><button type="button" class="rosa" data-v="inicio">Inicio</button><button type="button" class="menta" data-v="cats">Categorías</button><button type="button" class="durazno" data-v="pagos">Fijos</button><button type="button" class="lila" data-v="deseos">Deseos</button><button type="button" class="cielo" data-v="ano">Año</button><button type="button" class="crema" data-v="mas">Más</button></div></nav>
+
+<dialog id="d-mov" aria-labelledby="tmov"><form id="fmov"><h2 id="tmov"></h2>
+<label id="lm" for="fm">¿Cuánto?</label><input id="fm" class="gr" inputmode="decimal" autocomplete="off" placeholder="0,00" style="margin-top:6px">
+<p class="lb" id="lc">¿En qué moneda?</p><div class="ch" id="cc" role="group" aria-labelledby="lc"></div>
+<div id="gcam"><label for="fm2">¿Cuánto recibiste?</label><input id="fm2" class="gr" inputmode="decimal" autocomplete="off" placeholder="0,00" style="margin-top:6px"><p class="lb" id="lc2">¿En qué moneda?</p><div class="ch" id="cc2" role="group" aria-labelledby="lc2"></div></div>
+<div id="ggas"><p class="lb" id="ls">Categoría</p><div class="ch" id="cs1" role="group" aria-labelledby="ls"></div></div>
+<div id="ging"><p class="lb" id="lo1">¿De dónde viene?</p><div class="ch" id="co1" role="group" aria-labelledby="lo1"></div><button type="button" class="sec" data-fe="1">Editar esta lista</button><p class="lb" id="lq1">¿Ya lo cobraste?</p><div class="ch" id="cq" role="group" aria-labelledby="lq1"></div><label class="ck" id="lah"><input type="checkbox" id="fah">Guardar todo como ahorro</label></div>
+<div class="par"><label><span id="lfn">Nota (opcional)</span><input id="fn" maxlength="80" autocomplete="off"></label><label>Fecha<input id="ff" type="date"></label></div>
+<p id="prev" class="nota" role="status"></p><p id="emov" class="bad" role="alert"></p>
+<div class="acc"><button type="button" class="bad" id="borra">Borrar</button><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-fue" aria-labelledby="tfue"><form id="ffue"><h2 id="tfue">Categorías de ingreso</h2><p class="dim">Pon los nombres que quieras. Solo tú los ves. Para dividir una, escribe "Academia: cursos" y "Academia: membresías".</p><div id="lfue"></div><button type="button" class="sec" id="mfue">+ Agregar categoría</button><br><button type="button" class="sec" id="fbal">Poner las de ballet</button><p id="efue" class="bad" role="alert"></p><div class="acc"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-pag" aria-labelledby="tpag"><form id="fpag"><h2 id="tpag"></h2><p class="dim" id="hpag"></p>
+<label><span id="lgn">Nombre</span><input id="gn" maxlength="40" autocomplete="off"></label>
+<div class="par"><label><span id="lgm">Monto</span><input id="gm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>En<select id="go2"><option value="USD">$ o USDT</option><option value="BCV">$ a tasa BCV</option><option value="Bs">Bolívares</option><option value="EUR">€ a tasa BCV</option></select></label></div>
+<div class="par" id="gcq"><label>Cuotas que faltan<input id="gq" inputmode="numeric" autocomplete="off"></label><label>Cada cuántos días<input id="gd" inputmode="numeric" autocomplete="off"></label></div>
+<label>¿Qué día toca el próximo pago?<input id="gf" type="date"></label><p id="pv" class="nota" role="status"></p><p id="epag" class="bad" role="alert"></p>
+<div class="acc"><button type="button" class="bad" id="bpag">Quitar</button><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-des" aria-labelledby="tdes"><form id="fdes"><h2 id="tdes"></h2>
+<label>¿Qué quieres?<input id="wn" maxlength="60" autocomplete="off"></label><label>Enlace, de Amazon o de otra tienda (opcional)<input id="wu" inputmode="url" autocomplete="off" placeholder="Pega aquí el enlace"></label>
+<div class="par"><label>Precio de hoy<input id="wm" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>En<select id="wo"><option value="USD">$ o USDT</option><option value="BCV">$ a tasa BCV</option><option value="Bs">Bolívares</option><option value="EUR">€ a tasa BCV</option></select></label></div>
+<div class="par"><label>Envío (opcional)<input id="we" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuánto lo quieres?<select id="wp"><option value="3">Mucho</option><option value="2">Normal</option><option value="1">Puede esperar</option></select></label></div><div id="wfo" hidden><p class="lb">Foto (opcional)</p><img id="wfi" class="wf" alt="Foto elegida" hidden><input id="wff" type="file" accept="image/*" hidden><button type="button" class="sec" style="margin-right:18px" id="wfb">Agregar una foto</button> <button type="button" class="sec" id="wfq" hidden>Quitar foto</button></div><p id="edes" class="bad" role="alert"></p>
+<div class="acc"><button type="button" class="bad" id="bdes">Quitar</button><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-reg" aria-labelledby="treg"><form id="freg"><h2 id="treg">Mis reglas</h2><p class="dim">En USDT, por mes. Con esto la app te dice si conviene comprar, esperar o ahorrar más.</p>
+<label>¿Cuánto te entra al mes?<input id="ri" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuánto gastas normalmente, sin los pagos fijos?<input id="rg" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuál es tu ahorro fijo?<input id="ra" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuánto es lo máximo que quieres gastar, sin los pagos fijos?<input id="rx" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>De eso, ¿cuánto máximo para gustos?<input id="rt" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><p id="rv" class="nota" role="status"></p><p id="ereg" class="bad" role="alert"></p>
+<div class="acc"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-ano" aria-labelledby="tano"><form id="fano"><h2 id="tano"></h2><p class="dim" id="hano"></p>
+<label>¿Cuánto piensas ganar al mes?<input id="ai" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuánto piensas gastar, sin los pagos fijos?<input id="ag" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>¿Cuánto quieres ahorrar?<input id="aa" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><p id="av1" class="nota" role="status"></p><p id="eano" class="bad" role="alert"></p>
+<div class="acc"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-tas" aria-labelledby="ttas"><form id="ftas"><h2 id="ttas">Tasas del día</h2><p class="dim">En bolívares. Míralas en <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener">BCV</a> y <a href="https://p2p.binance.com/es/trade/all-payments/USDT?fiat=VES" target="_blank" rel="noopener">Binance P2P</a>.</p>
+<label>Dólar BCV<input id="tu" inputmode="decimal" autocomplete="off"></label><label>Euro BCV<input id="te" inputmode="decimal" autocomplete="off"></label><label>USDT en Binance<input id="tb" inputmode="decimal" autocomplete="off"></label><label>Fecha<input id="tf" type="date"></label><p id="pt" class="nota" role="status"></p><p id="etas" class="bad" role="alert"></p>
+<div class="acc"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-cta" aria-labelledby="tcta"><form id="fcta"><h2 id="tcta"></h2><label>Nombre<input id="cn" maxlength="30" autocomplete="off"></label><label id="gcm">Moneda<select id="cm"><option value="Bs">Bolívares</option><option value="USDT">USDT</option><option value="USD">Dólares</option><option value="EUR">Euros</option></select></label><label>Cuánto hay ahora<input id="cs" inputmode="decimal" autocomplete="off"></label><p id="ecta" class="bad" role="alert"></p>
+<div class="acc"><button type="button" class="bad" id="qcta">Quitar</button><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-sob" aria-labelledby="tsob"><form id="fsob"><h2 id="tsob">Porcentajes</h2><p class="dim">El ahorro se aparta de cada ingreso. Las demás se reparten lo que te queda después de los pagos fijos.</p><div id="lsob"></div><button type="button" class="sec" id="mass">+ Agregar categoría</button><br><button type="button" class="sec" id="sbal">Poner los apartados de ballet</button><p id="sums" class="nota" role="status"></p><label class="ck"><input type="checkbox" id="rere">Ajustar también el ahorro que ya tengo</label><p id="esob" class="bad" role="alert"></p><div class="acc"><button type="button" data-x>Cancelar</button><button class="go">Guardar</button></div></form></dialog>
+
+<dialog id="d-pas" aria-labelledby="tpas"><form id="fpas"><h2 id="tpas">Ahorro</h2><p id="hpas"></p><label>Monto en USDT<input id="qm" class="gr" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><p id="epas" class="bad" role="alert"></p><div class="acc"><button type="button" data-x>Cancelar</button><button type="button" class="sec" id="saca" style="padding-inline:12px">Sacar</button><button class="go">Guardar</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="local.js"></script><script src="cuentas.js"></script><script src="dibujos.js"></script><script src="tema.js"></script>
+<script src="app.js"></script>
+</body></html>
