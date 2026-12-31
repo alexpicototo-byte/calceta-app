@@ -1,12 +1,12 @@
 import { h, render } from './preact.js';
 import { vista } from './vista.js';
-import { R, T, VR, Q, C, A, LUG, CAT, CIU, SIN, AUTOS, SUMA } from './datos.js';
+import { R, T, VR, Q, C, A, LUG, CAT, CIU, SIN, AUTOS, SUMA, COMP } from './datos.js';
 
 const CLAVE = 'gta6-app';
 // Nombres fijos de cada lista: si algún día cambia el orden, el avance no se mueve de sitio
 const planos = (l) => l.flatMap(([, x]) => x.map((t) => t.n));
 const NOMBRES = { v: R.map((r) => r[1]), t: planos(T), n: planos(T), c: planos(C), a: planos(A) };
-const LIBRES = ['robado', 'sumado', 'mio', 'capas'];
+const LIBRES = ['robado', 'sumado', 'mio', 'capas', 'visto'];
 const aTexto = (s) => { const o = { app: CLAVE, version: 1 };
   for (const k in NOMBRES) o[k] = Object.fromEntries(Object.entries(s[k]).map(([i, x]) => [NOMBRES[k][i], x]));
   for (const k of LIBRES) if (s[k]) o[k] = s[k];
@@ -82,8 +82,18 @@ const arrancar = (App) => { const app = new App(); app.iniciar(document.getEleme
 
 const LISTAS = { 2: 'Guaridas', 3: 'Bancos', 4: 'Locales de préstamos', 5: 'Joyerías y empeños', 6: 'Tiendas y licorerías', 20: 'Relojes de lujo' };
 const idLug = (i) => LUG[i] ? LUG[i][3] + ',' + LUG[i][4] + ',' + CAT[LUG[i][0]][0] : '';
+// Compara nombres sin acentos, orden, ni palabras sueltas; el dictado los escribe como suenan
+const FICHA = { 32: ['Vehículos por tipo', 'vehículos'], 33: ['Armas por tipo', 'armas'], 34: ['Animales por tipo', 'animales'] };
+const piezas = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter((p) => p && !['del', 'el', 'la', 'los', 'las', 'de', 'y', 'tengo'].includes(p));
+const dist = (a, b) => { let f = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const g = [i]; for (let j = 1; j <= b.length; j++) g[j] = Math.min(f[j] + 1, g[j - 1] + 1, f[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); f = g; } return f[b.length]; };
+const parecido = (a, b) => 1 - dist(a, b) / Math.max(a.length, b.length, 1);
+const hallar = (dicho, nombres) => { const p = piezas(dicho), junto = p.join(''), orden = [...p].sort().join(' '); if (!junto) return null;
+const igual = nombres.find((n) => piezas(n).sort().join(' ') === orden); if (igual) return igual;
+const cola = nombres.filter((n) => piezas(n).slice(1).join('') === junto); if (cola.length === 1) return cola[0];
+const mejor = nombres.map((n) => { const q = piezas(n), k = q.slice(1).join(''); return [Math.max(parecido(junto, q.join('')), k.length > 3 && p.length > 1 ? parecido(p.slice(1).join(''), k) * .93 : 0), n]; }).sort((a, b) => b[0] - a[0]);
+return mejor[0][0] >= .68 && mejor[0][0] - (mejor[1] ? mejor[1][0] : 0) > .04 ? mejor[0][1] : null; };
 export class App extends Base {
-state = { cam: null, capas: null, lug: undefined, claves: {}, sinv: {}, robado: {}, sumado: {}, clase: 0, mio: {}, tab: null, ver: undefined, filtro: 'todo', v: {}, t: {}, n: {}, c: {}, a: {} };
+state = { cam: null, capas: null, lug: undefined, claves: {}, sinv: {}, robado: {}, sumado: {}, visto: {}, clase: 0, mio: {}, tab: null, ver: undefined, filtro: 'todo', v: {}, t: {}, n: {}, c: {}, a: {} };
 renderVals() {
 const TOPE = { 17: 18, 13: 18, 21: 40, 22: 13, 29: 397, 30: 80 };
 const GR = [['Misiones y encargos', '#ffb56b'], ['Exploración y actividades', '#ff8fab'], ['Compendio', '#7fd8be']];
@@ -141,6 +151,22 @@ const boton = (on, si, no) => ({ boton: on ? si : no, bbg: on ? '#224553' : '#ff
 const idx = ver === null ? 0 : Number(String(ver).slice(1)), clase = ver === null ? 'r' : String(ver)[0];
 const marcarLugar = (i) => this.setState((s) => { const id = idLug(i), q = SUMA[i], si = !s.robado[id], o = { robado: { ...s.robado, [id]: si } };
 if (q !== undefined) { const max = TOPE[q] || items[q].metaN, era = s.v[q] ?? R[q][3], va = si ? era < max : !!s.sumado[id]; o.sumado = { ...s.sumado, [id]: si && va }; if (va) o.v = { ...s.v, [q]: Math.max(0, era + (si ? 1 : -1)) }; } return o; });
+const compendio = (x) => { const G = COMP[x.i]; if (!G) return { hayComp: false };
+const cl = (n) => x.i + '|' + n, todos = G.flatMap((g) => g[1]), cuenta = (s) => todos.filter((n) => s.visto[cl(n)]).length, hechos = cuenta(S);
+// Marcar lo que ya estaba contado a mano no suma dos veces: el número solo sube cuando los marcados lo superan
+const poner = (cambios, extra) => this.setState((s) => { const antes = cuenta(s), o = { visto: { ...s.visto, ...cambios }, ...extra }, hay = cuenta(o), era = s.v[x.i] ?? R[x.i][3];
+return { ...o, v: { ...s.v, [x.i]: Math.min(x.metaN, hay > era || (antes > 0 && era === Math.min(antes, x.metaN)) ? hay : era) } }; });
+const dichos = S.dicta === x.i && S.dictado ? S.dictado.split(/[\n;,]+|\.\s+|\.$|\s+y\s+(?:el|la)\s+/).map((l) => l.trim()).filter((l) => piezas(l).length) : [];
+const hall = [], nada = []; dichos.forEach((l) => { const n = hallar(l, todos); if (!n) nada.push(l); else if (!hall.some((h) => h[0] === n)) hall.push([n, l]); });
+const nuevos = hall.filter(([n]) => !S.visto[cl(n)]);
+return { hayComp: true, compT: FICHA[x.i][0], compN: hechos + '/' + todos.length, compAyuda: 'Abre un tipo y toca lo que ya tengas. Para completar esto te bastan ' + x.meta + '.',
+compDescuadre: hechos > 0 && x.val > hechos, compDescuadreT: 'Tienes ' + mil(x.val) + ' anotados y ' + hechos + ' marcados en la lista. Cuando termines de marcar los tuyos, usa solo los marcados.', compIgualar: () => x.poner(hechos),
+dicta: S.dicta === x.i, dictaT: S.dicta === x.i ? 'Cerrar el dictado' : 'Dictar o pegar una lista', abrirDicta: () => set({ dicta: S.dicta === x.i ? null : x.i, dictado: '' }), dictado: S.dictado || '', dictar: (e) => set({ dictado: e.target.value }),
+hayHall: hall.length > 0, hall: hall.map(([n, l]) => ({ n, l: hallar(l, [n]) && piezas(l).sort().join() === piezas(n).sort().join() ? '' : 'Dijiste: ' + l, e: S.visto[cl(n)] ? 'Ya lo tenías' : 'Nuevo', c: S.visto[cl(n)] ? '#a9c0c2' : '#ffd873' })), hayNada: nada.length > 0, nadaT: 'No reconozco: ' + nada.join('; '),
+hayNuevos: nuevos.length > 0, nuevosT: 'Marcar ' + nuevos.length, marcarNuevos: () => poner(Object.fromEntries(nuevos.map(([n]) => [cl(n), true])), { dictado: nada.join('\n'), dicta: nada.length ? x.i : null }),
+tipos: G.map(([n, l]) => { const h = l.filter((m) => S.visto[cl(m)]).length, ab = S.tipo === cl(n), lleno = h === l.length; return { n, h: h + '/' + l.length, ab, giro: ab ? 'rotate(180deg)' : 'none', c: lleno ? '#7fd8be' : '#fdf3e3', abrir: () => set({ tipo: ab ? null : cl(n) }),
+todoT: lleno ? 'Desmarcar todos' : 'Marcar todos', todo: () => poner(Object.fromEntries(l.map((m) => [cl(m), !lleno]))),
+cosas: ab ? l.map((m) => { const on = !!S.visto[cl(m)]; return { n: m, on, ...marca(on, '#7fd8be'), op: on ? '.7' : '1', marcar: () => poner({ [cl(m)]: !on }) }; }) : [] }; }) }; };
 let d; const tit = { titulo: clase === 'c' ? 'Cómo verla' : 'Qué hay que hacer', ord: clase === 'c' || clase === 'a' ? 1 : 0 };
 if (clase === 't') { const x = todosT[idx] || todosT[0];
 d = { ...yt(x.vid, x.l, '', x.es), buscar: busca('trofeo ' + x.n), num: x.num, c: x.b, grupo: 'Trofeo de ' + x.g.toLowerCase(), n: x.titulo, v: mil(x.val), meta: x.num ? mil(x.meta) + x.u : '', falta: x.num ? faltan(x.meta - x.val, x.u) : '', pasos: x.num && !x.todo ? pasos(x.u, x.val, x.poner) : [], tip: x.d + '. ' + x.tip + (x.ingles ? ' En inglés se llama ' + x.ingles.replace(/[.!…]+$/, '') + '.' : ''), abre: '', completar: x.marcar, ...(x.todo ? boton(false, '', 'Ver la lista del 100 %') : boton(x.on, 'Conseguido', 'Ya lo tengo')) };
@@ -154,7 +180,7 @@ const lugares = { hayLugares: suyos.length > 0, lugaresT: LISTAS[x.i] || '', lug
 descuadre: !x.ok && hechos > 0 && x.val > hechos, descuadreT: 'Tienes ' + mil(x.val) + ' anotados y ' + hechos + ' marcados aquí. Si ya marcaste todos los que hiciste, usa solo los marcados.', igualar: () => x.poner(hechos),
 hayMas: corta, masT: 'Ver los ' + suyos.length, verMas: () => set({ todas: ver }),
 lugares: (corta ? suyos.slice(0, 8) : suyos).map((i) => { const on = !!S.robado[idLug(i)], l = LUG[i]; return { n: l[1], z: l[2], ...marca(on, GR[x.g][1]), lab: (on ? 'Hecho: ' : 'Marcar como hecho: ') + l[1], raya: on ? 'line-through' : 'none', op: on ? '.65' : '1', marcar: () => marcarLugar(i), ir: () => { P0.arrastro = false; abrirLugar(i, 400, ver); } }; }) };
-d = { ...lugares, ...yt(w[0], w[1], w[2], w[3]), buscar: busca(Q[x.i]), num: true, c: GR[x.g][1], grupo: GR[x.g][0], n: x.n, v: x.v, meta: x.meta, falta: x.falta, pasos: pasos(x.uni, x.val, x.poner), tip: x.tip, abre: x.abre, completar: () => x.ok || x.poner(x.metaN), ...boton(x.ok, 'Completo', 'Ya lo tengo completo') };
+d = { ...lugares, ...compendio(x), ...yt(w[0], w[1], w[2], w[3]), buscar: busca(Q[x.i]), num: true, c: GR[x.g][1], grupo: GR[x.g][0], n: x.n, v: x.v, meta: x.meta, falta: x.falta, pasos: pasos(x.uni, x.val, x.poner), tip: x.tip, abre: x.abre, completar: () => x.ok || x.poner(x.metaN), ...boton(x.ok, 'Completo', 'Ya lo tengo completo') };
 }
 // Mapa: la cámara es el centro (x, y) y el ancho visible (w), en unidades del dibujo
 const { w: AW, h: AH } = this.mapa, WMAX = Math.max(3400, 4900 * AW / AH), WMIN = 60, lim = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -188,7 +214,7 @@ const vistaMapa = tab === 'garaje' || tab === 'claves' ? tab : 'mapa';
 const claseA = AUTOS[S.clase] || AUTOS[0];
 const pasa = (z) => S.filtro === 'todo' || (S.filtro === 'listo') === z.ok;
 return {
-enInicio: en('inicio'), enLista: en('lista'), enCopiar: en('copiar'), enPlatino: en('platino'), enCurioso: en('curioso'), enDetalle: ver !== null, d: { ayuda: true, hayLugares: false, lugares: [], hayMas: false, descuadre: false, faltaMapa: '', ...d, ...tit },
+enInicio: en('inicio'), enLista: en('lista'), enCopiar: en('copiar'), enPlatino: en('platino'), enCurioso: en('curioso'), enDetalle: ver !== null, d: { ayuda: true, hayComp: false, tipos: [], hall: [], hayLugares: false, lugares: [], hayMas: false, descuadre: false, faltaMapa: '', ...d, ...tit },
 total, hechas, solY: 306 - total * 1.3, historia: items[0].val, faltaHistoria: !items[0].ok, abrirHistoria: items[0].abrir,
 ventanas: Array.from({ length: 35 }, (_, i) => ({ c: 34 - i < hechas ? '#ffb01f' : '#234652' })), ventanasTexto: hechas + ' de 35 ventanas encendidas',
 cerca: items.filter((z) => !z.ok && z.i).sort((a, b) => b.r - a.r).slice(0, 3),
