@@ -1,0 +1,205 @@
+import { h, render } from './preact.js';
+import { vista } from './vista.js';
+import { R, T, VR, Q, C, A, LUG, CAT, CIU, SIN, AUTOS } from './datos.js';
+
+const CLAVE = 'gta6-app';
+const idLug = (i) => LUG[i] ? LUG[i][3] + ',' + LUG[i][4] + ',' + CAT[LUG[i][0]][0] : '';
+// Nombres fijos de cada lista: si algún día cambia el orden, el avance no se mueve de sitio
+const planos = (l) => l.flatMap(([, x]) => x.map((t) => t.n));
+const NOMBRES = { v: R.map((r) => r[1]), t: planos(T), n: planos(T), c: planos(C), a: planos(A) };
+const LIBRES = ['robado', 'mio', 'capas'];
+const aTexto = (s) => { const o = { app: CLAVE, version: 1 };
+  for (const k in NOMBRES) o[k] = Object.fromEntries(Object.entries(s[k]).map(([i, x]) => [NOMBRES[k][i], x]));
+  for (const k of LIBRES) if (s[k]) o[k] = s[k];
+  return JSON.stringify(o); };
+const deTexto = (t) => { const o = JSON.parse(t), s = {};
+  if (!o || o.app !== CLAVE) throw Error('otra app');
+  for (const k in NOMBRES) { s[k] = {}; for (const [n, x] of Object.entries(o[k] || {})) { const i = NOMBRES[k].indexOf(n); if (i >= 0 && (typeof x === 'boolean' || Number.isFinite(x))) s[k][i] = x; } }
+  for (const k of LIBRES) s[k] = o[k] && typeof o[k] === 'object' ? Object.fromEntries(Object.entries(o[k]).map(([n, x]) => [n, !!x])) : k === 'capas' ? null : {};
+  return s; };
+
+class Base {
+  props = {};
+  mapa = { w: 390, h: 600 };
+  scrolls = {};
+  iniciar(raiz) {
+    this.raiz = raiz;
+    try { const t = localStorage.getItem(CLAVE); if (t) Object.assign(this.state, deTexto(t)); } catch (e) { console.warn('No se pudo leer el avance', e); }
+    this.guardado = aTexto(this.state);
+    history.replaceState({ n: 0 }, '');
+    addEventListener('popstate', () => { this.abierto = false; this.setState({ ver: null, lug: null }); });
+    addEventListener('resize', () => this.pintar());
+    addEventListener('storage', (e) => { if (e.key === CLAVE && e.newValue) try { Object.assign(this.state, deTexto(e.newValue)); this.guardado = e.newValue; this.pintar(); } catch {} });
+    raiz.addEventListener('scroll', (e) => { if (e.target === this.lista()) this.scrolls[this.pantalla] = e.target.scrollTop; }, true);
+    this.pintar();
+  }
+  lista() { return this.raiz.querySelector('[style*="overflow-y"]:not(section)'); }
+  setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); this.guardar(); this.pedir(); }
+  guardar() { const t = aTexto(this.state); if (t === this.guardado) return;
+    try { localStorage.setItem(CLAVE, t); this.guardado = t; navigator.storage?.persist?.(); }
+    catch { this.state.aviso = 'Este navegador no deja guardar. Sal del modo privado y abre la app otra vez.'; } }
+  pedir() { if (!this.cuadro) this.cuadro = requestAnimationFrame(() => { this.cuadro = 0; this.pintar(); }); }
+  pintar() {
+    render(h('div', { style: 'height:100%' }, vista(this.renderVals())), this.raiz);
+    const m = this.raiz.querySelector('[data-mapa]');
+    if (m && m.clientHeight && (m.clientWidth !== this.mapa.w || m.clientHeight !== this.mapa.h)) { this.mapa = { w: m.clientWidth, h: m.clientHeight }; this.fijo = null; return this.pintar(); }
+    const s = this.state, abierto = s.ver != null || s.lug != null;
+    if (abierto && !this.abierto) { this.abierto = true; history.pushState({ n: 1 }, ''); }
+    else if (!abierto && this.abierto) { this.abierto = false; history.back(); }
+    const pantalla = [s.tab, s.ver, s.clase].join('|');
+    if (pantalla !== this.pantalla) { this.pantalla = pantalla; const l = this.lista(); if (l) l.scrollTop = s.ver == null ? this.scrolls[pantalla] || 0 : 0; }
+  }
+  // El dibujo ocupa el doble de la pantalla para poder arrastrarlo sin rehacerlo en cada cuadro
+  lienzo(cam, w, h) {
+    const f = this.fijo; let k = 1, x = 0, y = 0;
+    if (f) { k = f.w / cam.w; x = (f.x - cam.x) / cam.w * w; y = (f.y - cam.y) / cam.w * w; }
+    if (!f || k < .62 || k > 3 || Math.abs(x) > w * (k - .52) || Math.abs(y) > h * (k - .52)) { this.fijo = cam; k = 1; x = y = 0; }
+    else if (k !== 1 || x || y) { clearTimeout(this.reposo); this.reposo = setTimeout(() => { this.fijo = null; this.pedir(); }, 160); }
+    const g = this.fijo, n = (v) => Math.round(v * 100) / 100, mueve = k !== 1 || x || y;
+    return { vb: [g.x - g.w, g.y - g.w * h / w, g.w * 2, g.w * 2 * h / w].map(n).join(' '),
+      estiloMapa: `position:absolute;left:${-w / 2}px;top:${-h / 2}px;width:${w * 2}px;height:${h * 2}px;pointer-events:none;transform:translate(${n(x)}px,${n(y)}px) scale(${Math.round(k * 1e4) / 1e4})${mueve ? ';will-change:transform' : ''}` };
+  }
+  sacarCopia() {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([aTexto(this.state)], { type: 'application/json' }));
+    a.download = 'leonida-100-' + new Date().toLocaleDateString('sv') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    this.setState({ aviso: 'Copia descargada. Guárdala en tu correo o en la nube.' });
+  }
+  ponerCopia() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { try { const s = deTexto(await i.files[0].text());
+      const hay = Object.values(this.state.v).some(Boolean) || Object.values(this.state.t).some(Boolean) || Object.values(this.state.robado).some(Boolean);
+      if (hay && !confirm('La copia reemplaza el avance que tienes ahora. ¿Seguir?')) return;
+      this.setState({ ...s, aviso: 'Avance recuperado.' }); } catch { this.setState({ aviso: 'Ese archivo no es una copia de esta app.' }); } };
+    i.click();
+  }
+}
+const arrancar = (App) => { const app = new App(); app.iniciar(document.getElementById('app')); if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn(e)); };
+
+export class App extends Base {
+state = { cam: null, capas: null, lug: undefined, claves: {}, sinv: {}, robado: {}, clase: 0, mio: {}, tab: null, ver: undefined, filtro: 'todo', v: {}, t: {}, n: {}, c: {}, a: {} };
+renderVals() {
+const TOPE = { 17: 18, 13: 18, 21: 40, 22: 13, 29: 397, 30: 80 };
+const GR = [['Misiones y encargos', '#ffb56b'], ['Exploración y actividades', '#ff8fab'], ['Compendio', '#7fd8be']];
+const GC = { Platino: '#c9e4ff', Oro: '#ffd873', Plata: '#d5dcdf', Bronce: '#e8a478' };
+const S = this.state, set = (o) => this.setState(o);
+const mil = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const yt = (v, l, n, e) => ({ hayEs: !!e, videoEs: e ? 'https://www.youtube.com/watch?v=' + e : '#', hayVideo: !!v, video: v ? 'https://www.youtube.com/watch?v=' + v : '#', idioma: (l === 'es' ? 'en español' : 'en inglés') + (n ? ', ' + n + ' vistas' : '') });
+const busca = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent('GTA 6 ' + q + ' español');
+const faltan = (n, u) => n <= 0 ? 'Completo' : (n === 1 ? 'Falta ' : 'Te faltan ') + mil(n) + u;
+const pasos = (u, val, poner) => (u === ' $' ? [-10000, -1000, 1000, 10000] : [-10, -1, 1, 10]).map((p) => ({ t: (p < 0 ? '−' : '+') + mil(Math.abs(p)), dar: () => poner(val + p) }));
+const items = R.map((r, i) => {
+const [g, n, meta, ej, tip, abre, u] = r, val = S.v[i] ?? ej, uni = i === 0 ? ' %' : u ? ' $' : '';
+const poner = (x) => this.setState((s) => ({ v: { ...s.v, [i]: Math.max(0, Math.min(TOPE[i] || meta, x)) } }));
+const ok = val >= meta;
+return { i, g, n, val, poner, ok, tip, abre, uni, metaN: meta, meta: mil(meta) + uni, v: mil(val), pct: Math.min(100, Math.floor(val / meta * 100)), r: Math.min(1, val / meta),
+falta: faltan(meta - val, uni), luz: ok ? '#ffd873' : '#2b4a55',
+elegir: (e) => e.target.select(), escribir: (e) => poner(parseInt(e.target.value.replace(/\D/g, '') || '0', 10)), abrir: () => set({ ver: 'r' + i }) };
+});
+const hechas = items.filter((x) => x.ok).length;
+const total = Math.floor(items.reduce((a, x) => a + x.r, 0) / 35 * 100);
+const marca = (on, c) => ({ on, b: c, f: on ? c : 'none', k: on ? '#10222b' : 'none' });
+let k = 0;
+const todosT = [];
+const trofeos = T.map(([n, l]) => ({ n, items: l.map((t) => {
+const id = k++, num = t.m !== null, unido = typeof t.r === 'number' ? items[t.r] : null;
+const val = !num ? 0 : t.r === 'todo' ? hechas : unido ? unido.val : (S.n[id] ?? t.ej);
+const auto = false, on = num ? val >= t.m : (S.t[id] ?? auto);
+const poner = t.r === 'todo' ? () => set({ tab: 'lista', ver: null }) : unido ? unido.poner : (x) => this.setState((s) => ({ n: { ...s.n, [id]: Math.max(0, Math.min(t.m, x)) } }));
+const alternar = num ? () => (on && !unido && t.r !== 'todo' ? poner(0) : on ? set({ ver: 't' + id }) : poner(t.m)) : () => this.setState((s) => ({ t: { ...s.t, [id]: !on } }));
+const x = { n: t.n, d: t.d, g: t.g, ...marca(on, GC[t.g]), id, num, val, meta: t.m, u: t.u, tip: t.tip, vid: t.v, l: t.l, es: typeof t.r === 'number' && t.l !== 'es' && VR[t.r] ? VR[t.r][3] : null, grupo: n, todo: t.r === 'todo', poner, marcar: alternar,
+frac: num ? (t.u ? mil(Math.min(val, t.m) / 1000) + '/' + mil(t.m / 1000) + ' mil $' : Math.min(val, t.m) + '/' + t.m) : '', lab: (on ? 'Conseguido: ' : 'Marcar como conseguido: ') + t.n, abrir: () => set({ ver: 't' + id }) };
+todosT.push(x); return x; }) }));
+const trofHechos = todosT.filter((t) => t.on).length;
+const armar = (datos, letra, color) => { let q = 0; const todas = []; const grupos = datos.map(([n, l]) => ({ n, items: l.map((t) => { const id = q++, on = !!S[letra][id];
+const x = { n: t.n, d: t.d, w: t.w, vid: t.v, l: t.l, grupo: n, ...marca(on, color), lab: (on ? 'Marcada: ' : 'Marcar: ') + t.n, marcar: () => this.setState((s) => ({ [letra]: { ...s[letra], [id]: !on } })), abrir: () => set({ ver: letra + id }) };
+todas.push(x); return x; }) })); return [grupos, todas]; };
+const [curiosidades, todasC] = armar(C, 'c', '#7fd8be');
+const [antes, todasA] = armar(A, 'a', '#ffd873');
+const antesHechas = todasA.filter((t) => t.on).length;
+const curVistas = todasC.filter((t) => t.on).length;
+const tab = S.tab ?? this.props.inicio ?? 'inicio';
+const ver = S.ver !== undefined ? S.ver : (this.props.ver ?? null);
+const en = (t) => ver === null && tab === t;
+const activa = (id) => tab === id || (id === 'lista' && tab === 'copiar') || (id === 'mapa' && (tab === 'garaje' || tab === 'claves'));
+const boton = (on, si, no) => ({ boton: on ? si : no, bbg: on ? '#224553' : '#ffd873', bfg: on ? '#fdf3e3' : '#10222b' });
+const idx = ver === null ? 0 : Number(String(ver).slice(1)), clase = ver === null ? 'r' : String(ver)[0];
+let d; const tit = { titulo: clase === 'c' ? 'Cómo verla' : 'Qué hay que hacer', ord: clase === 'c' || clase === 'a' ? 1 : 0 };
+if (clase === 't') { const x = todosT[idx] || todosT[0];
+d = { ...yt(x.vid, x.l, '', x.es), buscar: busca('trofeo ' + x.n), num: x.num, c: x.b, grupo: 'Trofeo de ' + x.g.toLowerCase(), n: x.n, v: mil(x.val), meta: x.num ? mil(x.meta) + x.u : '', falta: x.num ? faltan(x.meta - x.val, x.u) : '', pasos: x.num && !x.todo ? pasos(x.u, x.val, x.poner) : [], tip: x.d + '. ' + x.tip, abre: '', completar: x.marcar, ...(x.todo ? boton(false, '', 'Ver la lista del 100 %') : boton(x.on, 'Conseguido', 'Ya lo tengo')) };
+} else if (clase === 'c') { const x = todasC[idx] || todasC[0];
+d = { ...yt(x.vid, x.l), buscar: busca(x.n + ' easter egg'), num: false, c: '#7fd8be', grupo: x.grupo, n: x.n, pasos: [], tip: x.d + '. ' + x.w, abre: '', completar: x.marcar, ...boton(x.on, 'Ya la has visto', 'Marcar como vista') };
+} else if (clase === 'a') { const x = todasA[idx] || todasA[0];
+d = { ayuda: false, hayVideo: false, hayEs: false, videoEs: '#', video: '#', idioma: '', buscar: '#', num: false, c: '#ffd873', grupo: x.grupo, n: x.n, pasos: [], tip: x.d + '. ' + x.w, abre: '', completar: x.marcar, ...boton(x.on, 'Hecho', 'Marcar como hecho') };
+} else { const x = items[idx] || items[0], w = VR[x.i] || [null, 'en'];
+d = { ...yt(w[0], w[1], w[2], w[3]), buscar: busca(Q[x.i]), num: true, c: GR[x.g][1], grupo: GR[x.g][0], n: x.n, v: x.v, meta: x.meta, falta: x.falta, pasos: pasos(x.uni, x.val, x.poner), tip: x.tip, abre: x.abre, completar: () => x.ok || x.poner(x.metaN), ...boton(x.ok, 'Completo', 'Ya lo tengo completo') };
+}
+// Mapa: la cámara es el centro (x, y) y el ancho visible (w), en unidades del dibujo
+const { w: AW, h: AH } = this.mapa, WMAX = Math.max(3400, 4900 * AW / AH), WMIN = 60, lim = (v, a, b) => Math.max(a, Math.min(b, v));
+const lug = S.lug !== undefined ? S.lug : (this.props.lugar != null ? Number(this.props.lugar) : null);
+const cam = S.cam ?? (lug !== null ? { x: LUG[lug][3], y: LUG[lug][4] + AH * .36 * 400 / AW, w: 400 } : { x: -900, y: -180, w: WMAX });
+const enc = (c) => { const w = lim(c.w, WMIN, WMAX); return { x: lim(c.x, -2500, 700), y: lim(c.y, -2450, 2150), w }; };
+const mover = (f) => this.setState((s) => ({ cam: enc(f(s.cam ?? cam)) }));
+const zoom = (k, px = AW / 2, py = AH / 2) => mover((c) => { const w = lim(c.w * k, WMIN, WMAX), dx = (px - AW / 2) / AW, dy = (py - AH / 2) / AW; return { x: c.x + dx * (c.w - w), y: c.y + dy * (c.w - w), w }; });
+const caja = (e) => e.currentTarget.getBoundingClientRect();
+const P = this.dedos = this.dedos || {};
+const capas = S.capas ?? Object.fromEntries(CAT.map((c) => [c[0], !!c[4]]));
+const enPx = (x, y) => [(x - cam.x) / cam.w * AW + AW / 2, (y - cam.y) / cam.w * AW + AH / 2];
+const abrirLugar = (i, w) => this.setState((s) => { const c = s.cam ?? cam, a = w ?? Math.min(c.w, 700); return { lug: i, tab: 'mapa', ver: null, cam: enc({ x: LUG[i][3], y: LUG[i][4] + AH * .36 * a / AW, w: a }) }; });
+const visibles = LUG.map((l, i) => [l, i]).filter(([l, i]) => i === lug || capas[CAT[l[0]][0]] || (l[6] && capas.clave));
+const grupos = new Map(), celda = 58 * cam.w / AW;
+visibles.forEach(([l, i]) => { const [x, y] = enPx(l[3], l[4]); if (x < -20 || x > AW + 20 || y < -20 || y > AH + 20) return;
+const k = i === lug ? 'sel' : Math.floor(l[3] / celda) + ',' + Math.floor(l[4] / celda); (grupos.get(k) || grupos.set(k, []).get(k)).push([x, y, i]); });
+const pines = [...grupos].map(([k, g]) => { const i = g[0][2], l = LUG[i], c = CAT[l[0]], uno = g.length === 1, sel = k === 'sel', hecho = !!S.robado[idLug(i)];
+const x = g.reduce((a, p) => a + p[0], 0) / g.length, y = g.reduce((a, p) => a + p[1], 0) / g.length;
+const mismo = g.every((p) => Math.hypot(p[0] - g[0][0], p[1] - g[0][1]) * cam.w / WMIN < 46);
+return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, z: sel ? 4 : uno ? 3 : 2, r: sel ? 19 : uno ? 14 : Math.min(20, 14 + g.length / 12), c: uno ? (hecho ? '#8fa3a8' : c[2]) : '#fdf3e3', borde: uno && l[6] ? '#c8102e' : '#10222b', g: sel ? 4 : 2.5, i: uno ? (hecho ? 'M5 13l4 4 10-11' : c[3]) : 'M0 0', t: uno ? '' : String(g.length),
+lab: uno ? l[1] + ', ' + l[2] : g.length + ' lugares, acercar', tocar: () => { if (P.arrastro) return; if (uno) return abrirLugar(i, cam.w); if (mismo) { this.vuelta = (this.vuelta || 0) + 1; return abrirLugar(g[this.vuelta % g.length][2], cam.w); } mover((q) => ({ x: q.x + (x - AW / 2) * q.w / AW, y: q.y + (y - AH / 2) * q.w / AW, w: q.w / 2.6 })); } }; });
+const fl = LUG[lug ?? 0], fc = CAT[fl[0]], visto = !!S.claves[lug], cambia = fl[6] === 'Cambia en cada partida', rob = !!S.robado[idLug(lug)], coche = fc[0] === 'unico';
+const abiertos = fc[0] === 'hosp' || (fc[0] === 'poli' && !fl[6]);
+const f = { n: fl[1], cat: fc[1], zona: fl[2], c: fc[2], d: fl[5] || '', consejo: fl[5] ? '' : fc[5], hayClave: !!fl[6], tapada: !visto, abierta: visto, clave: fl[6] || '', tam: (fl[6] || '').length > 8 ? 20 : 36, esp: (fl[6] || '').length > 8 ? '0' : '4px', pista: fl[7] || '', aprox: fl.length > 8 && !fl[8],
+revelar: () => this.setState((s) => ({ claves: { ...s.claves, [lug]: true } })), ocultar: () => this.setState((s) => ({ claves: { ...s.claves, [lug]: false } })),
+hecho: rob, bg: rob ? '#3a5f3a' : '#224553', boton: rob ? (coche ? 'Ya lo tienes' : 'Hecho, tocar para desmarcar') : coche ? 'Ya lo tengo' : abiertos ? 'Marcar como visto' : 'Marcar como vaciado', marcar: () => this.setState((s) => ({ robado: { ...s.robado, [idLug(lug)]: !rob } })) };
+const conClave = LUG.map((l, i) => [l, i]).filter(([l]) => l[6]);
+const vistaMapa = tab === 'garaje' || tab === 'claves' ? tab : 'mapa';
+const claseA = AUTOS[S.clase] || AUTOS[0];
+const pasa = (z) => S.filtro === 'todo' || (S.filtro === 'listo') === z.ok;
+return {
+enInicio: en('inicio'), enLista: en('lista'), enCopiar: en('copiar'), enPlatino: en('platino'), enCurioso: en('curioso'), enDetalle: ver !== null, d: { ayuda: true, ...d, ...tit },
+total, hechas, solY: 306 - total * 1.3, historia: items[0].val, faltaHistoria: !items[0].ok, abrirHistoria: items[0].abrir,
+ventanas: Array.from({ length: 35 }, (_, i) => ({ c: 34 - i < hechas ? '#ffb01f' : '#234652' })), ventanasTexto: hechas + ' de 35 ventanas encendidas',
+cerca: items.filter((z) => !z.ok && z.i).sort((a, b) => b.r - a.r).slice(0, 3),
+accesos: [{ v: conClave.filter(([, i]) => S.robado[idLug(i)]).length + '/' + conClave.length, n: 'Cajas con clave', c: '#ffd873', ir: () => set({ tab: 'mapa' }) }, { v: Object.values(S.mio).filter(Boolean).length + '/' + AUTOS.reduce((a, c) => a + c[1].length, 0), n: 'Carros y motos', c: '#ffb56b', ir: () => set({ tab: 'garaje' }) }, { v: trofHechos + '/54', n: 'Platino', c: '#c9e4ff', ir: () => set({ tab: 'platino' }) }, { v: curVistas + '/' + todasC.length, n: 'Curiosidades', c: '#7fd8be', ir: () => set({ tab: 'curioso' }) }],
+grupos: GR.map(([n, c], g) => { const l = items.filter((z) => z.g === g); return { n, c, t: l.length, h: l.filter((z) => z.ok).length, p: Math.round(l.reduce((a, z) => a + z.r, 0) / l.length * 100) }; }),
+filtros: [['todo', 'Todo'], ['falta', 'Me falta'], ['listo', 'Listo']].map(([id, n]) => ({ n, on: S.filtro === id, bg: S.filtro === id ? '#ff8fab' : '#224553', fg: S.filtro === id ? '#10222b' : '#fdf3e3', poner: () => set({ filtro: id }) })),
+lista: GR.map(([n, c], g) => ({ n, c, items: items.filter((z) => z.g === g && pasa(z)) })).filter((g) => g.items.length),
+copia: items, irCopiar: () => set({ tab: 'copiar' }), irLista: () => set({ tab: 'lista' }),
+trofeos, trofHechos, trofPct: Math.floor(trofHechos / 54 * 100),
+antes, antesHechas, antesTotal: todasA.length, irCurioso: () => set({ tab: 'curioso' }), curiosidades, curVistas, curTotal: todasC.length,
+sorpresa: () => { const f = todasC.filter((z) => !z.on), l = f.length ? f : todasC; l[Math.floor(Math.random() * l.length)].abrir(); },
+volver: () => set({ ver: null }), avisoCopia: S.aviso || "", sacarCopia: () => this.sacarCopia(), ponerCopia: () => this.ponerCopia(),
+enMapa: ver === null && ['mapa', 'garaje', 'claves'].includes(tab), enLugares: vistaMapa === 'mapa', enClaves: vistaMapa === 'claves', enGaraje: vistaMapa === 'garaje', mapaTitulo: { mapa: 'Mapa', claves: 'Claves', garaje: 'Garaje' }[vistaMapa],
+vistas: [['mapa', 'Mapa'], ['claves', 'Claves'], ['garaje', 'Garaje']].map(([id, n]) => ({ n, on: vistaMapa === id, bg: vistaMapa === id ? '#ff8fab' : 'transparent', fg: vistaMapa === id ? '#10222b' : '#fdf3e3', ir: () => set({ tab: id }) })),
+capas: CAT.map(([id, n, c, i]) => ({ n, c, i, on: capas[id], bg: capas[id] ? '#fdf3e3' : '#1c3a47', fg: capas[id] ? '#10222b' : '#c3d5d6', alternar: () => this.setState((s) => { const q = s.capas ?? capas; return { capas: { ...q, [id]: !q[id] }, lug: null, cam: s.cam ?? cam }; }) })),
+...this.lienzo(cam, AW, AH),
+ciudades: CIU.filter((c) => cam.w < 700 ? true : cam.w < 1800 ? c[3] < 3 : c[3] < 2).map((c) => { const [x, y] = enPx(c[1], c[2]); const libre = [-8, 16, -32, 30].find((d) => !pines.some((p) => Math.abs(p.x - x) < 56 && p.y > y + d - 14 && p.y < y + d + 30)); return { n: c[0], x: Math.round(x), y: libre === undefined ? -99 : Math.round(y + libre) }; }).filter((c) => c.x > -40 && c.x < AW + 40 && c.y > -10 && c.y < AH).filter((c, i, l) => !l.slice(0, i).some((o) => Math.abs(o.x - c.x) < 90 && Math.abs(o.y - c.y) < 18)),
+pines, sinPines: !pines.length, sinPinesTexto: visibles.length ? 'Aquí no hay nada de lo que elegiste. Aleja el mapa o activa más grupos.' : 'Activa un grupo de arriba para ver lugares.',
+zooms: [{ lab: 'Acercar', i: 'M12 5v14M5 12h14', dar: () => zoom(0.55) }, { lab: 'Alejar', i: 'M5 12h14', dar: () => zoom(1 / 0.55) }, { lab: 'Ver todo el mapa', i: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', dar: () => set({ cam: null, lug: null }) }],
+mapaBaja: (e) => { if (!Object.keys(P.p || {}).length) P.arrastro = false; P.p = { ...(P.p || {}), [e.pointerId]: [e.clientX, e.clientY] }; P.m = 0; },
+mapaMueve: (e) => { const a = P.p && P.p[e.pointerId]; if (!a) return; const b = [e.clientX, e.clientY], esc = caja(e).width / AW, otro = Object.keys(P.p).find((k) => k !== String(e.pointerId));
+P.m += Math.hypot(b[0] - a[0], b[1] - a[1]); if (P.m > 7 && !P.arrastro) { P.arrastro = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} } if (!P.arrastro) return; const r = caja(e);
+if (otro) { const o = P.p[otro], d0 = Math.hypot(a[0] - o[0], a[1] - o[1]), d1 = Math.hypot(b[0] - o[0], b[1] - o[1]); if (d1 > 5) zoom(d0 / d1, ((b[0] + o[0]) / 2 - r.left) / esc, ((b[1] + o[1]) / 2 - r.top) / esc); mover((c) => ({ ...c, x: c.x - (b[0] - a[0]) / 2 / esc * c.w / AW, y: c.y - (b[1] - a[1]) / 2 / esc * c.w / AW })); }
+else mover((c) => ({ ...c, x: c.x - (b[0] - a[0]) / esc * c.w / AW, y: c.y - (b[1] - a[1]) / esc * c.w / AW })); P.p[e.pointerId] = b; },
+mapaSube: (e) => { if (P.p) delete P.p[e.pointerId]; },
+mapaRueda: (e) => { const r = caja(e), esc = r.width / AW; zoom(e.deltaY > 0 ? 1.2 : 1 / 1.2, (e.clientX - r.left) / esc, (e.clientY - r.top) / esc); },
+parar: (e) => e.stopPropagation(), hayFicha: lug !== null, f, cerrarFicha: () => set({ lug: null, cam }),
+listaClaves: conClave.map(([l, i]) => ({ n: l[1], z: l[2], c: CAT[l[0]][2], e: S.robado[idLug(i)] ? 'Hecho' : '', ir: () => { P.arrastro = false; abrirLugar(i, 400); } })),
+sinPunto: SIN.map(([n, z, k, d], i) => { const on = !!S.sinv[i]; return { n, z, d, on, t: on ? k : 'Ver la clave', bg: on ? '#ffd873' : '#224553', fg: on ? '#10222b' : '#fdf3e3', ver: () => this.setState((s) => ({ sinv: { ...s.sinv, [i]: !on } })) }; }),
+clases: AUTOS.map(([n], i) => ({ n, on: S.clase === i, bg: S.clase === i ? '#ff8fab' : '#1c3a47', fg: S.clase === i ? '#10222b' : '#fdf3e3', poner: () => set({ clase: i }) })),
+carros: claseA[1].map(([n, v, d, t, p]) => { const on = !!S.mio[n]; return { n, v: v ? String(v).replace('.', ',') + (v % 1 ? '' : ',0') : '?', p: v * 10, d, t, on, b: on ? 'Conseguido' : 'Ya lo tengo', bg: on ? '#ffd873' : '#224553', fg: on ? '#10222b' : '#fdf3e3', hay: !!p, marcar: () => this.setState((s) => ({ mio: { ...s.mio, [n]: !on } })),
+ir: () => { if (!p) return; abrirLugar(LUG.findIndex((l) => CAT[l[0]][0] === 'unico' && l[1] === n), 400); } }; }),
+tabs: [['inicio', 'Inicio', 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'], ['lista', '100 %', 'M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10'], ['platino', 'Platino', 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8'], ['mapa', 'Mapa', 'M9 4L3 7v13l6-3 6 3 6-3V4l-6 3zM9 4v13M15 7v13'], ['curioso', 'Curiosidades', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.01']].map(([id, n, i]) => ({ n, i, cur: activa(id) ? 'page' : 'false', fg: activa(id) ? '#ffd873' : '#a9c0c2', ir: () => set({ tab: id, ver: null }) })),
+};
+}
+}
+
+arrancar(App);

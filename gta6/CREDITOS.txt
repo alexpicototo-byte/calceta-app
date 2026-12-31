@@ -1,0 +1,10 @@
+App hecha por fans, sin relación con Rockstar Games ni Take-Two Interactive.
+
+Dibujo del mapa: Benoît Allard, Leonida Map (CC BY 4.0), https://github.com/benallard/gta6-leonida-osm
+Incluye GTA VI Landmarks Data (CC BY 4.0), https://map.gtadb.org
+Lugares: GTAVIMap de jeanropke, https://jeanropke.github.io/GTAVIMap/
+GTA6Help (CC BY 4.0), https://gta6help.com/map/data/
+Open GTA 6 Map (CC BY 4.0)
+Claves: GTA6SafeCode (CC BY 4.0), https://gta6safecode.com/
+Licencia: https://creativecommons.org/licenses/by/4.0/
+Cambios: datos resumidos, traducidos al español y combinados; dibujo simplificado y con otros colores.
