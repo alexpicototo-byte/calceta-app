@@ -114,10 +114,18 @@ const val = !num ? 0 : t.r === 'todo' ? hechas : unido ? unido.val : (S.n[id] ??
 const auto = false, on = num ? val >= t.m : (S.t[id] ?? auto);
 const poner = t.r === 'todo' ? () => set({ tab: 'lista', ver: null }) : unido ? unido.poner : (x) => this.setState((s) => ({ n: { ...s.n, [id]: Math.max(0, Math.min(t.m, x)) } }));
 const alternar = num ? () => (on && !unido && t.r !== 'todo' ? poner(0) : on ? set({ ver: 't' + id }) : poner(t.m)) : () => this.setState((s) => ({ t: { ...s.t, [id]: !on } }));
-const x = { n: t.n, d: t.d, g: t.g, ...marca(on, GC[t.g]), id, num, val, meta: t.m, u: t.u, tip: t.tip, vid: t.v, l: t.l, es: typeof t.r === 'number' && t.l !== 'es' && VR[t.r] ? VR[t.r][3] : null, grupo: n, todo: t.r === 'todo', poner, marcar: alternar,
-frac: num ? (t.u ? mil(Math.min(val, t.m) / 1000) + '/' + mil(t.m / 1000) + ' mil $' : Math.min(val, t.m) + '/' + t.m) : '', lab: (on ? 'Conseguido: ' : 'Marcar como conseguido: ') + t.n, abrir: () => set({ ver: 't' + id }) };
+const x = { n: t.n, titulo: t.es || t.n, ingles: t.es ? t.n : '', al: [t.n, t.es || '', ...(t.al || [])], d: t.d, g: t.g, ...marca(on, GC[t.g]), id, num, val, meta: t.m, u: t.u, tip: t.tip, vid: t.v, l: t.l, es: typeof t.r === 'number' && t.l !== 'es' && VR[t.r] ? VR[t.r][3] : null, grupo: n, todo: t.r === 'todo', poner, marcar: alternar,
+frac: num ? (t.u ? mil(Math.min(val, t.m) / 1000) + '/' + mil(t.m / 1000) + ' mil $' : Math.min(val, t.m) + '/' + t.m) : '', lab: (on ? 'Conseguido: ' : 'Marcar como conseguido: ') + (t.es || t.n), abrir: () => set({ ver: 't' + id }) };
 todosT.push(x); return x; }) }));
 const trofHechos = todosT.filter((t) => t.on).length;
+// Marcar varios: una lista pegada, un nombre por línea (o separados por punto). Solo agrega, nunca quita.
+const llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const pegados = [], sinNombre = [];
+if (S.varios && S.pega) { const lineas = S.pega.split(/[\n;]+/).flatMap((l) => todosT.some((t) => t.al.some((a) => a && llano(a) === llano(l))) ? [l] : l.split(/\.+/)).map((l) => l.trim()).filter((l) => llano(l));
+lineas.forEach((l) => { const x = todosT.find((t) => t.al.some((a) => a && llano(a) === llano(l))); if (!x || x.todo) sinNombre.push(l + (x ? ' (sale solo al llegar al 100 %)' : '')); else if (!pegados.includes(x)) pegados.push(x); }); }
+const nuevosT = pegados.filter((t) => !t.on);
+const marcarVarios = () => { if (!nuevosT.length) return; this.setState((s) => { const o = { t: { ...s.t }, n: { ...s.n }, v: { ...s.v }, varios: sinNombre.length > 0, pega: sinNombre.join('\n'), avisoT: nuevosT.length === 1 ? 'Listo, marqué 1 trofeo.' : 'Listo, marqué ' + nuevosT.length + ' trofeos.' };
+nuevosT.forEach((x) => { const r = T.flatMap((g) => g[1])[x.id].r; if (!x.num) o.t[x.id] = true; else if (typeof r === 'number') o.v[r] = Math.max(x.val, x.meta); else o.n[x.id] = x.meta; }); return o; }); };
 const armar = (datos, letra, color) => { let q = 0; const todas = []; const grupos = datos.map(([n, l]) => ({ n, items: l.map((t) => { const id = q++, on = !!S[letra][id];
 const x = { n: t.n, d: t.d, w: t.w, vid: t.v, l: t.l, grupo: n, ...marca(on, color), lab: (on ? 'Marcada: ' : 'Marcar: ') + t.n, marcar: () => this.setState((s) => ({ [letra]: { ...s[letra], [id]: !on } })), abrir: () => set({ ver: letra + id }) };
 todas.push(x); return x; }) })); return [grupos, todas]; };
@@ -135,7 +143,7 @@ const marcarLugar = (i) => this.setState((s) => { const id = idLug(i), q = SUMA[
 if (q !== undefined) { const max = TOPE[q] || items[q].metaN, era = s.v[q] ?? R[q][3], va = si ? era < max : !!s.sumado[id]; o.sumado = { ...s.sumado, [id]: si && va }; if (va) o.v = { ...s.v, [q]: Math.max(0, era + (si ? 1 : -1)) }; } return o; });
 let d; const tit = { titulo: clase === 'c' ? 'Cómo verla' : 'Qué hay que hacer', ord: clase === 'c' || clase === 'a' ? 1 : 0 };
 if (clase === 't') { const x = todosT[idx] || todosT[0];
-d = { ...yt(x.vid, x.l, '', x.es), buscar: busca('trofeo ' + x.n), num: x.num, c: x.b, grupo: 'Trofeo de ' + x.g.toLowerCase(), n: x.n, v: mil(x.val), meta: x.num ? mil(x.meta) + x.u : '', falta: x.num ? faltan(x.meta - x.val, x.u) : '', pasos: x.num && !x.todo ? pasos(x.u, x.val, x.poner) : [], tip: x.d + '. ' + x.tip, abre: '', completar: x.marcar, ...(x.todo ? boton(false, '', 'Ver la lista del 100 %') : boton(x.on, 'Conseguido', 'Ya lo tengo')) };
+d = { ...yt(x.vid, x.l, '', x.es), buscar: busca('trofeo ' + x.n), num: x.num, c: x.b, grupo: 'Trofeo de ' + x.g.toLowerCase(), n: x.titulo, v: mil(x.val), meta: x.num ? mil(x.meta) + x.u : '', falta: x.num ? faltan(x.meta - x.val, x.u) : '', pasos: x.num && !x.todo ? pasos(x.u, x.val, x.poner) : [], tip: x.d + '. ' + x.tip + (x.ingles ? ' En inglés se llama ' + x.ingles.replace(/[.!…]+$/, '') + '.' : ''), abre: '', completar: x.marcar, ...(x.todo ? boton(false, '', 'Ver la lista del 100 %') : boton(x.on, 'Conseguido', 'Ya lo tengo')) };
 } else if (clase === 'c') { const x = todasC[idx] || todasC[0];
 d = { ...yt(x.vid, x.l), buscar: busca(x.n + ' easter egg'), num: false, c: '#7fd8be', grupo: x.grupo, n: x.n, pasos: [], tip: x.d + '. ' + x.w, abre: '', completar: x.marcar, ...boton(x.on, 'Ya la has visto', 'Marcar como vista') };
 } else if (clase === 'a') { const x = todasA[idx] || todasA[0];
@@ -189,6 +197,8 @@ grupos: GR.map(([n, c], g) => { const l = items.filter((z) => z.g === g); return
 filtros: [['todo', 'Todo'], ['falta', 'Me falta'], ['listo', 'Listo']].map(([id, n]) => ({ n, on: S.filtro === id, bg: S.filtro === id ? '#ff8fab' : '#224553', fg: S.filtro === id ? '#10222b' : '#fdf3e3', poner: () => set({ filtro: id }) })),
 lista: GR.map(([n, c], g) => ({ n, c, items: items.filter((z) => z.g === g && pasa(z)) })).filter((g) => g.items.length),
 copia: items, irCopiar: () => set({ tab: 'copiar' }), irLista: () => set({ tab: 'lista' }),
+varios: !!S.varios, pega: S.pega || '', avisoT: S.avisoT || '', hayAvisoT: !!S.avisoT, variosT: S.varios ? 'Cerrar' : 'Marcar varios de una vez', abrirVarios: () => set({ varios: !S.varios, avisoT: '' }), pegar: (e) => set({ pega: e.target.value, avisoT: '' }), marcarVarios,
+pegadosLista: pegados.map((t) => ({ n: t.titulo, e: t.on ? 'Ya lo tenías' : 'Nuevo', c: t.on ? '#a9c0c2' : '#ffd873' })), hayPegados: pegados.length > 0, haySinNombre: sinNombre.length > 0, sinNombreT: 'No reconozco: ' + sinNombre.join('; '), hayNuevosT: nuevosT.length > 0, marcarVariosT: 'Marcar ' + nuevosT.length + (nuevosT.length === 1 ? ' trofeo' : ' trofeos'), todosYa: pegados.length > 0 && !nuevosT.length,
 trofeos, trofHechos, trofPct: Math.floor(trofHechos / 54 * 100),
 antes, antesHechas, antesTotal: todasA.length, irCurioso: () => set({ tab: 'curioso' }), curiosidades, curVistas, curTotal: todasC.length,
 sorpresa: () => { const f = todasC.filter((z) => !z.on), l = f.length ? f : todasC; l[Math.floor(Math.random() * l.length)].abrir(); },
