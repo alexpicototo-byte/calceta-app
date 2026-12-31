@@ -1,0 +1,12 @@
+El archivo compendio.js (listas y lugares del compendio) se comparte bajo la GNU GPL versión 3 (GPL-3.0.txt), sin ninguna garantía.
+
+Fuentes:
+- Leonida Collectibles, de GiggleX (GPL-3.0). Sus créditos completos: LeonidaCollectibles-CREDITS.md
+- Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). Términos: SaveGarage-NOTICE.txt
+- Open GTA 6 Map, de fbritoferreira (CC BY 4.0), https://github.com/fbritoferreira/gta6
+- GTAVIMap de jeanropke y GTA6Help (CC BY 4.0)
+- leonida-map-gtavi, de ShikoMT: nombres de lugares en español y vehículos únicos
+- gta6-car-spawn-maps, de Zia Ullah Khan: zonas de tráfico
+
+Cambios (31 de diciembre de 2026): traducido al español, resumido, agrupado por tipo y zona, y convertido a las coordenadas de este mapa.
+Esta app no es Save Garage ni una versión oficial suya, y NotHGM no la hace, revisa ni apoya. Tampoco tiene relación con Rockstar Games ni Take-Two Interactive.

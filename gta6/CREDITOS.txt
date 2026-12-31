@@ -5,6 +5,7 @@ Incluye GTA VI Landmarks Data (CC BY 4.0), https://map.gtadb.org
 Lugares: GTAVIMap de jeanropke, https://jeanropke.github.io/GTAVIMap/
 GTA6Help (CC BY 4.0), https://gta6help.com/map/data/
 Open GTA 6 Map (CC BY 4.0)
+Lugares del compendio: ver licencias/LEEME.txt
 Claves: GTA6SafeCode (CC BY 4.0), https://gta6safecode.com/
 Licencia: https://creativecommons.org/licenses/by/4.0/
 Cambios: datos resumidos, traducidos al español y combinados; dibujo simplificado y con otros colores.
